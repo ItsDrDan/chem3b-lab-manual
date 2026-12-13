@@ -60,7 +60,7 @@ function tbl(t, caption) { const rows = t.o.rows, ncol = (t.o.columnWidths || []
     for (const c of r.o.children) { const txt = (c.o.children || []).map(k => k.t === 'Paragraph' ? para(k, true) : k.t === 'Table' ? tbl(k) : (unknown.add(k.t), '')).join('<br />');
       const al = (c.o.children || [])[0], st = ['vertical-align:' + (/CENTER/.test(c.o.verticalAlign || '') ? 'middle' : 'top')];
       if (al && al.o.alignment === 'AlignmentType.CENTER') st.push('text-align:center'); if (al && al.o.alignment === 'AlignmentType.RIGHT') st.push('text-align:right');
-      const f = c.o.shading && c.o.shading.fill; if (f) st.push('background:#' + f);
+      const f = c.o.shading && c.o.shading.fill; if (f) st.push('background:#' + f); if (isH) st.push('color:#000');   // LibreTexts PDFs print header text white
       const tag = isH ? 'th' : 'td';
       h += `<${tag}${isH ? ' scope="col"' : ''}${c.o.columnSpan > 1 ? ` colspan="${c.o.columnSpan}"` : ''}${c.o.rowSpan > 1 ? ` rowspan="${c.o.rowSpan}"` : ''} style="${st.join(';')};">${isH ? txt.replace(/<\/?strong>/g, '') : txt}</${tag}>`; }
     h += '</tr>'; });
@@ -89,7 +89,8 @@ const PARTS = [['intro','Introduction',/^(Goals)$/],['procedure','Safety and Pro
 const FOOT = '\n<p style="font-size:0.9em;color:#555;">From the <em>CHEM 3B Laboratory Manual</em> by Alexandra Aloia and Daniel Kwasniewski, Fresno City College, CC BY 4.0. The procedures are written for a supervised teaching laboratory.</p>\n';
 fs.rmSync(OUT, {recursive: true, force: true}); fs.mkdirSync(OUT, {recursive: true});
 const book = {title: 'CHEM 3B Laboratory Manual', front: [], chapters: [], back: []}, sizes = [];
-const save = (file, list, shift) => { const h = html(list, shift).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(') + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
+const save = (file, list, shift) => { const BOX = '<span style="display:inline-block;width:0.8em;height:0.8em;border:1px solid #333;line-height:0.8em;">&nbsp;</span>';   // the PDF font has no checkbox character
+  const h = html(list, shift).replace(/☐/g, BOX).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(') + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
 LABS.forEach(([name, title], n) => { const ch = {n: n + 1, title, src: name, pages: []}; let cur = null, all = collect(name).filter(p => hl(p) !== 1);
   const bins = {}; for (const p of all) { const lv = hl(p), t = lv ? strip(inline(p.o.children, true)) : ''; const m = lv && PARTS.find(x => x[2].test(t)); if (m) cur = m[0]; if (!cur) throw new Error(name + ': text before Goals');
     (bins[cur] = bins[cur] || []).push(p); }
