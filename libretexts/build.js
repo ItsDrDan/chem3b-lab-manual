@@ -49,15 +49,16 @@ function para(p, inCell) { const o = p.o; if (typeof o === 'string') return esc(
   const st = []; if (center(p)) st.push('text-align:center');
   const i = o.indent; if (i && i.left) { st.push(`margin-left:${tw(i.left)}px`); if (i.hanging) st.push(`text-indent:-${Math.min(tw(i.hanging), tw(i.left))}px`); }
   return `<p${st.length ? ` style="${st.join(';')};"` : ''}>${h}</p>`; }
+let inAppendix = false;   // reference tables may run over a page
 function tbl(t, caption) { const rows = t.o.rows, ncol = (t.o.columnWidths || []).length, tot = (t.o.columnWidths || []).reduce((a, b) => a + b, 0);
   const tall = rows.reduce((a, r) => a + Math.max(34, tw(r.o.height && r.o.height.value || 0)), 0);   // short tables stay on one printed page
-  let h = `<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;${ncol > 3 ? "min-width:560px;" : ""}${tall < 430 ? "page-break-inside:avoid;" : ""}">`;
+  let h = `<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;${ncol > 3 ? "min-width:560px;" : ""}${tall < 430 && !inAppendix ? "page-break-inside:avoid;" : ""}">`;
   if (caption) h += `<caption>${caption}</caption>`;
   if (tot) h += '<colgroup>' + t.o.columnWidths.map(w => `<col style="width:${(100 * w / tot).toFixed(1)}%;" />`).join('') + '</colgroup>';
   let body = false, hdr = false;
   rows.forEach((r, ri) => { const isH = !!r.o.tableHeader; if (isH && !hdr) { h += '<thead>'; hdr = true; }
     if (!isH && !body) { h += (hdr ? '</thead>' : '') + '<tbody>'; body = true; }
-    const ht = r.o.height && r.o.height.value; h += `<tr style="${ht ? `height:${tw(ht)}px;` : ''}page-break-inside:avoid;">`;
+    const ht = r.o.height && r.o.height.value; h += `<tr style="${ht ? `height:${tw(ht)}px;` : ''}page-break-inside:avoid;${(!ht || tw(ht) < 40) && rows[ri + 1] && rows[ri + 1].o.height && tw(rows[ri + 1].o.height.value) >= 60 ? 'page-break-after:avoid;' : ''}">`;   // a label row stays with its writing box
     for (const c of r.o.children) { const txt = (c.o.children || []).map(k => k.t === 'Paragraph' ? para(k, true) : k.t === 'Table' ? tbl(k) : (unknown.add(k.t), '')).join('<br />');
       const al = (c.o.children || [])[0], st = ['vertical-align:' + (/CENTER/.test(c.o.verticalAlign || '') ? 'middle' : 'top')];
       if (al && al.o.alignment === 'AlignmentType.CENTER') st.push('text-align:center'); if (al && al.o.alignment === 'AlignmentType.RIGHT') st.push('text-align:right');
@@ -97,7 +98,7 @@ const book = {title: 'CHEM 3B Laboratory Manual', front: [], chapters: [], back:
 // "D. [structure] ____" question parts line up with the typed parts instead of sitting centered
 const partFig = h => h.replace(/<figure style="text-align:center;margin:1em 0;([^"]*)">(<strong>[A-Z]\.\s*<\/strong>)<img ([^>]*?)style="/g, '<figure style="text-align:left;margin:1em 0 1em 36px;$1">$2<img $3style="display:inline-block;vertical-align:middle;');
 const lastSpace = h => { const L = h.split('\n'), px = [...h.matchAll(/padding-bottom:(\d+)px/g)].map(m => +m[1]).pop(), k = L.length - 1; if (px && /^<p/.test(L[k]) && !/padding-bottom/.test(L[k])) L[k] = space(L[k], px); return L.join('\n'); };
-const save = (file, list, shift) => { const BOX = '<span style="display:inline-block;width:0.8em;height:0.8em;border:1px solid #333;line-height:0.8em;">&nbsp;</span>';   // the PDF font has no checkbox character
+const save = (file, list, shift) => { inAppendix = /^appendix/.test(file); const BOX = '<span style="display:inline-block;width:0.8em;height:0.8em;border:1px solid #333;line-height:0.8em;">&nbsp;</span>';   // the PDF font has no checkbox character
   const h = partFig(/_(prelab|questions)/.test(file) ? lastSpace(html(list, shift)) : html(list, shift)).replace(/☐/g, BOX).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(').replace(/⟶/g, '→').replace(/⇌/g, '\\(\\rightleftharpoons\\)').replace('<h2>Answer Sheet</h2>', '<h2 style="page-break-before:always;">Answer Sheet</h2>') + (/_procedure/.test(file) ? FOOT : '\n'); fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
 LABS.forEach(([name, title], n) => { const ch = {n: n + 1, title, src: name, pages: []}; let cur = null, all = collect(name).filter(p => hl(p) !== 1);
   const bins = {}; for (const p of all) { const lv = hl(p), t = lv ? strip(inline(p.o.children, true)) : ''; const m = lv && PARTS.find(x => x[2].test(t)); if (m) cur = m[0]; if (!cur) throw new Error(name + ': text before Goals');
