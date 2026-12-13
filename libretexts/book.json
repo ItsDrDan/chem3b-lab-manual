@@ -1,0 +1,508 @@
+{
+ "title": "CHEM 3B Laboratory Manual",
+ "front": [
+  {
+   "title": "To the Student",
+   "file": "front_toStudent.html"
+  },
+  {
+   "title": "Laboratory Safety",
+   "file": "front_safety.html"
+  },
+  {
+   "title": "Laboratory Safety Agreement",
+   "file": "front_contract.html"
+  },
+  {
+   "title": "Chemical Waste Disposal",
+   "file": "front_waste.html"
+  },
+  {
+   "title": "Laboratory Notebooks and Reports",
+   "file": "front_notebook.html"
+  },
+  {
+   "title": "Measurements and Uncertainty",
+   "file": "front_measurement.html"
+  },
+  {
+   "title": "About This Manual",
+   "file": "front_copyright.html"
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Functional Groups",
+   "src": "exp01",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp01_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp01_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp01_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp01_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp01_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Structures of Alkanes",
+   "src": "exp02",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp02_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp02_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp02_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp02_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp02_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Hydrocarbons",
+   "src": "exp03",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp03_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp03_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp03_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp03_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp03_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Alcohols and Phenols",
+   "src": "exp04",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp04_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp04_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp04_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp04_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp04_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Aldehydes and Ketones",
+   "src": "exp05",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp05_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp05_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp05_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp05_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp05_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Carboxylic Acids and Esters",
+   "src": "exp06",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp06_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp06_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp06_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp06_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp06_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Amines and Amides",
+   "src": "exp07",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp07_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp07_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp07_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp07_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp07_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Tests for Carbohydrates",
+   "src": "exp08",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp08_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp08_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp08_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp08_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp08_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Lipids",
+   "src": "exp09",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp09_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp09_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp09_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp09_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp09_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Aspirin and Analgesics",
+   "src": "exp10",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp10_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp10_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp10_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp10_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp10_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Amino Acids",
+   "src": "exp11",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp11_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp11_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp11_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp11_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp11_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Peptides and Proteins",
+   "src": "exp12",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp12_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp12_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp12_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp12_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp12_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Enzymes",
+   "src": "exp13",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp13_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp13_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp13_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp13_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp13_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Vitamins",
+   "src": "exp14",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp14_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp14_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp14_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp14_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp14_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Nucleic Acids and DNA Extraction",
+   "src": "exp15",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp15_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp15_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp15_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp15_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "exp15_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Workshop- Types of Carbohydrates",
+   "src": "workshop_carbohydrates",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "workshop_carbohydrates_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "workshop_carbohydrates_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "workshop_carbohydrates_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "workshop_carbohydrates_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "workshop_carbohydrates_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Workshop- Chirality Stations",
+   "src": "workshop_chirality",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "workshop_chirality_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "workshop_chirality_procedure.html"
+    }
+   ]
+  }
+ ],
+ "back": [
+  {
+   "title": "Appendix A- Common Laboratory Equipment",
+   "file": "appendix_A.html"
+  },
+  {
+   "title": "Appendix B- Organic Functional Groups",
+   "file": "appendix_B.html"
+  },
+  {
+   "title": "Appendix C- IUPAC Naming Guide",
+   "file": "appendix_C.html"
+  },
+  {
+   "title": "Appendix D- Molecular Shapes and Electronegativity",
+   "file": "appendix_D.html"
+  },
+  {
+   "title": "Appendix E- Biomolecules Reference Sheet",
+   "file": "appendix_E.html"
+  },
+  {
+   "title": "Appendix F- Periodic Table and Reference Data",
+   "file": "appendix_F.html"
+  }
+ ]
+}
