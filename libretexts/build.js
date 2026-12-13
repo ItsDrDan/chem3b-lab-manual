@@ -65,7 +65,7 @@ function tbl(t, caption) { const rows = t.o.rows, ncol = (t.o.columnWidths || []
       h += `<${tag}${isH ? ' scope="col"' : ''}${c.o.columnSpan > 1 ? ` colspan="${c.o.columnSpan}"` : ''}${c.o.rowSpan > 1 ? ` rowspan="${c.o.rowSpan}"` : ''} style="${st.join(';')};">${isH ? txt.replace(/<\/?strong>/g, '') : txt}</${tag}>`; }
     h += '</tr>'; });
   if (!body) h += '</thead><tbody>'; h += '</tbody></table>';
-  return ncol > 3 ? `<div style="overflow-x:auto;">${h}</div>` : h; }
+  return `<div style="overflow-x:auto;">${h}</div>`; }
 function html(list, shift) { const out = []; let ul = 0; const close = n => { while (ul > n) { out.push('</li></ul>'); ul--; } };
   for (let i = 0; i < list.length; i++) { const p = list[i]; if (!p) continue;
     if (p.t === 'Table') { close(0); out.push(tbl(p)); continue; }
