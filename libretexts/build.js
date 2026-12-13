@@ -47,7 +47,7 @@ const center = p => p.o.alignment === 'AlignmentType.CENTER', hasImg = p => p.t 
 const strip = h => h.replace(/<[^>]+>/g, '');
 function para(p, inCell) { const o = p.o; if (typeof o === 'string') return esc(o); let h = link(inline(o.children)); if (inCell) return h;
   const st = []; if (center(p)) st.push('text-align:center');
-  const i = o.indent; if (i && i.left) { st.push(`margin-left:${tw(i.left)}px`); if (i.hanging) st.push(`text-indent:-${tw(i.hanging)}px`); }
+  const i = o.indent; if (i && i.left) { st.push(`margin-left:${tw(i.left)}px`); if (i.hanging) st.push(`text-indent:-${Math.min(tw(i.hanging), tw(i.left))}px`); }
   return `<p${st.length ? ` style="${st.join(';')};"` : ''}>${h}</p>`; }
 function tbl(t, caption) { const rows = t.o.rows, ncol = (t.o.columnWidths || []).length, tot = (t.o.columnWidths || []).reduce((a, b) => a + b, 0);
   let h = `<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;${ncol > 3 ? "min-width:560px;" : ""}">`;
