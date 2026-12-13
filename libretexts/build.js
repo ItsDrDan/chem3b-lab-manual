@@ -100,7 +100,7 @@ LABS.forEach(([name, title], n) => { const ch = {n: n + 1, title, src: name, pag
   book.chapters.push(ch); });
 for (const [fn, t] of [['toStudent','To the Student'],['safety','Laboratory Safety'],['contract','Laboratory Safety Agreement'],['waste','Chemical Waste Disposal'],['notebook','Laboratory Notebooks and Reports'],['measurement','Measurements and Uncertainty']])
   book.front.push({title: t, file: save(`front_${fn}.html`, FM[fn]().flat(Infinity).filter(p => hl(p) !== 1), 0)});
-book.front.push({title: 'Licensing', file: save('front_copyright.html', FM.copyright().flat(Infinity), 0)});
+book.front.push({title: 'About This Manual', file: save('front_copyright.html', FM.copyright().flat(Infinity), 0)});
 let ap = null; const apx = []; for (const p of collect('appendix')) { if (hl(p) === 1) { ap = {t: strip(inline(p.o.children, true)), l: []}; apx.push(ap); } else if (ap) ap.l.push(p); else if (p.o.children && inline(p.o.children)) unknown.add('text before appendix A'); }
 apx.forEach(a => book.back.push({title: a.t.replace(': ', '- '), file: save('appendix_' + a.t[9] + '.html', a.l, 0)}));
 fs.writeFileSync(path.join(__dirname, 'book.json'), JSON.stringify(book, null, 1) + '\n');
