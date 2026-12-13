@@ -89,7 +89,7 @@ const PARTS = [['intro','Introduction',/^(Goals)$/],['procedure','Safety and Pro
 const FOOT = '\n<p style="font-size:0.9em;color:#555;">From the <em>CHEM 3B Laboratory Manual</em> by Alexandra Aloia and Daniel Kwasniewski, Fresno City College, CC BY 4.0. The procedures are written for a supervised teaching laboratory.</p>\n';
 fs.rmSync(OUT, {recursive: true, force: true}); fs.mkdirSync(OUT, {recursive: true});
 const book = {title: 'CHEM 3B Laboratory Manual', front: [], chapters: [], back: []}, sizes = [];
-const save = (file, list, shift) => { const h = html(list, shift) + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
+const save = (file, list, shift) => { const h = html(list, shift).split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(') + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
 LABS.forEach(([name, title], n) => { const ch = {n: n + 1, title, src: name, pages: []}; let cur = null, all = collect(name).filter(p => hl(p) !== 1);
   const bins = {}; for (const p of all) { const lv = hl(p), t = lv ? strip(inline(p.o.children, true)) : ''; const m = lv && PARTS.find(x => x[2].test(t)); if (m) cur = m[0]; if (!cur) throw new Error(name + ': text before Goals');
     (bins[cur] = bins[cur] || []).push(p); }
