@@ -50,22 +50,27 @@ function para(p, inCell) { const o = p.o; if (typeof o === 'string') return esc(
   const i = o.indent; if (i && i.left) { st.push(`margin-left:${tw(i.left)}px`); if (i.hanging) st.push(`text-indent:-${Math.min(tw(i.hanging), tw(i.left))}px`); }
   return `<p${st.length ? ` style="${st.join(';')};"` : ''}>${h}</p>`; }
 function tbl(t, caption) { const rows = t.o.rows, ncol = (t.o.columnWidths || []).length, tot = (t.o.columnWidths || []).reduce((a, b) => a + b, 0);
-  let h = `<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;${ncol > 3 ? "min-width:560px;" : ""}">`;
+  const tall = rows.reduce((a, r) => a + Math.max(34, tw(r.o.height && r.o.height.value || 0)), 0);   // short tables stay on one printed page
+  let h = `<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;${ncol > 3 ? "min-width:560px;" : ""}${tall < 430 ? "page-break-inside:avoid;" : ""}">`;
   if (caption) h += `<caption>${caption}</caption>`;
   if (tot) h += '<colgroup>' + t.o.columnWidths.map(w => `<col style="width:${(100 * w / tot).toFixed(1)}%;" />`).join('') + '</colgroup>';
   let body = false, hdr = false;
   rows.forEach((r, ri) => { const isH = !!r.o.tableHeader; if (isH && !hdr) { h += '<thead>'; hdr = true; }
     if (!isH && !body) { h += (hdr ? '</thead>' : '') + '<tbody>'; body = true; }
-    const ht = r.o.height && r.o.height.value; h += `<tr${ht ? ` style="height:${tw(ht)}px;"` : ''}>`;
+    const ht = r.o.height && r.o.height.value; h += `<tr style="${ht ? `height:${tw(ht)}px;` : ''}page-break-inside:avoid;">`;
     for (const c of r.o.children) { const txt = (c.o.children || []).map(k => k.t === 'Paragraph' ? para(k, true) : k.t === 'Table' ? tbl(k) : (unknown.add(k.t), '')).join('<br />');
       const al = (c.o.children || [])[0], st = ['vertical-align:' + (/CENTER/.test(c.o.verticalAlign || '') ? 'middle' : 'top')];
       if (al && al.o.alignment === 'AlignmentType.CENTER') st.push('text-align:center'); if (al && al.o.alignment === 'AlignmentType.RIGHT') st.push('text-align:right');
-      const f = c.o.shading && c.o.shading.fill; if (f) st.push('background:#' + f); if (isH) st.push('color:#000');   // LibreTexts PDFs print header text white
+      const f = c.o.shading && c.o.shading.fill; st.push('background:#' + (f && f !== 'auto' ? f : 'fff'), 'color:#000');   // LibreTexts PDFs print header text white
       const tag = isH ? 'th' : 'td';
       h += `<${tag}${isH ? ' scope="col"' : ''}${c.o.columnSpan > 1 ? ` colspan="${c.o.columnSpan}"` : ''}${c.o.rowSpan > 1 ? ` rowspan="${c.o.rowSpan}"` : ''} style="${st.join(';')};">${isH ? txt.replace(/<\/?strong>/g, '') : txt}</${tag}>`; }
     h += '</tr>'; });
   if (!body) h += '</thead><tbody>'; h += '</tbody></table>';
   return `<div style="overflow-x:auto;">${h}</div>`; }
+// Writing space goes on the question itself: LibreTexts' PDF maker drops empty paragraphs.
+const space = (h, px) => { const m = /^<(p|ul|div|figure)( style="([^"]*)")?>/.exec(h || ''); if (!m) throw new Error('no block for answer space: ' + String(h).slice(0, 80));
+  const old = /padding-bottom:(\d+)px;/.exec(m[3] || ''), st = (m[3] || '').replace(/padding-bottom:\d+px;page-break-inside:avoid;/, '');
+  return `<${m[1]} style="${st}padding-bottom:${px + (old ? +old[1] : 0)}px;page-break-inside:avoid;">` + h.slice(m[0].length); };
 function html(list, shift) { const out = []; let ul = 0; const close = n => { while (ul > n) { out.push('</li></ul>'); ul--; } };
   for (let i = 0; i < list.length; i++) { const p = list[i]; if (!p) continue;
     if (p.t === 'Table') { close(0); out.push(tbl(p)); continue; }
@@ -77,7 +82,7 @@ function html(list, shift) { const out = []; let ul = 0; const close = n => { wh
     if (hasImg(p)) { const nx = list[i + 1], cap = nx && nx.t === 'Paragraph' && center(nx) && !hasImg(nx) && /^\s*Figure/.test(strip(inline(nx.o.children))) ? inline(nx.o.children) : '';
       out.push(`<figure style="text-align:center;margin:1em 0;">${inline(p.o.children)}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`); if (cap) i++; continue; }
     const t = inline(p.o.children);
-    if (!t) { const a = p.o.spacing && p.o.spacing.after || 0; if (a > 300) out.push(`<p class="answer-space" style="min-height:${tw(a)}px;">&nbsp;</p>`); continue; }
+    if (!t) { const a = p.o.spacing && p.o.spacing.after || 0; if (a > 300 && out.length) { let k = out.length - 1; if (/^<\/li><\/ul>/.test(out[k])) while (!out[k].startsWith('<ul')) k--; out[k] = space(out[k], tw(a)); } continue; }
     if (center(p) && /^\s*Table/.test(strip(t)) && list[i + 1] && list[i + 1].t === 'Table') { out.push(tbl(list[++i], t)); continue; }
     out.push(para(p)); }
   close(0); return out.join('\n').replace(/<li>\n/g, '<li>').replace(/\n<\/li>/g, '</li>'); }
@@ -86,11 +91,14 @@ const LABS = [['exp01','Functional Groups'],['exp02','Structures of Alkanes'],['
 function collect(name) { const f = path.join(SRC, 'src', name + '.js'), save = process.argv; global.__COLLECT = []; process.argv = [save[0], f, FIG, '/dev/null'];
   require(f); process.argv = save; const g = global.__COLLECT; global.__COLLECT = null; if (g.length !== 1) throw new Error(name + ': ' + g.length + ' builds'); return g[0].children.flat(Infinity); }
 const PARTS = [['intro','Introduction',/^(Goals)$/],['procedure','Safety and Procedure',/^Hazards/],['prelab','Pre-Lab Questions',/^Pre-Lab/],['report','Report Sheet',/^Report Sheet/],['questions','Post-Lab Report',/^Post-Lab/]];
-const FOOT = '\n<p style="font-size:0.9em;color:#555;">From the <em>CHEM 3B Laboratory Manual</em> by Alexandra Aloia and Daniel Kwasniewski, Fresno City College, CC BY 4.0. The procedures are written for a supervised teaching laboratory.</p>\n';
+const FOOT = '\n<p style="font-size:0.9em;color:#555;">These procedures are written for a supervised teaching laboratory.</p>\n';   // LibreTexts adds its own credit line to every page
 fs.rmSync(OUT, {recursive: true, force: true}); fs.mkdirSync(OUT, {recursive: true});
 const book = {title: 'CHEM 3B Laboratory Manual', front: [], chapters: [], back: []}, sizes = [];
+// "D. [structure] ____" question parts line up with the typed parts instead of sitting centered
+const partFig = h => h.replace(/<figure style="text-align:center;margin:1em 0;([^"]*)">(<strong>[A-Z]\.\s*<\/strong>)<img ([^>]*?)style="/g, '<figure style="text-align:left;margin:1em 0 1em 36px;$1">$2<img $3style="display:inline-block;vertical-align:middle;');
+const lastSpace = h => { const L = h.split('\n'), px = [...h.matchAll(/padding-bottom:(\d+)px/g)].map(m => +m[1]).pop(), k = L.length - 1; if (px && /^<p/.test(L[k]) && !/padding-bottom/.test(L[k])) L[k] = space(L[k], px); return L.join('\n'); };
 const save = (file, list, shift) => { const BOX = '<span style="display:inline-block;width:0.8em;height:0.8em;border:1px solid #333;line-height:0.8em;">&nbsp;</span>';   // the PDF font has no checkbox character
-  const h = html(list, shift).replace(/☐/g, BOX).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(') + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
+  const h = partFig(/_(prelab|questions)/.test(file) ? lastSpace(html(list, shift)) : html(list, shift)).replace(/☐/g, BOX).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(').replace(/⟶/g, '→').replace(/⇌/g, '\\(\\rightleftharpoons\\)').replace('<h2>Answer Sheet</h2>', '<h2 style="page-break-before:always;">Answer Sheet</h2>') + (/_procedure/.test(file) ? FOOT : '\n'); fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
 LABS.forEach(([name, title], n) => { const ch = {n: n + 1, title, src: name, pages: []}; let cur = null, all = collect(name).filter(p => hl(p) !== 1);
   const bins = {}; for (const p of all) { const lv = hl(p), t = lv ? strip(inline(p.o.children, true)) : ''; const m = lv && PARTS.find(x => x[2].test(t)); if (m) cur = m[0]; if (!cur) throw new Error(name + ': text before Goals');
     (bins[cur] = bins[cur] || []).push(p); }

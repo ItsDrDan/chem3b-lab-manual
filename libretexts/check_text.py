@@ -19,9 +19,9 @@ def word_text(doc):
     return norm(' '.join(''.join(x.text or '' for x in p.iter() if x.tag in (W+'t', M)) for p in t.iter(W+'p')))
 
 def page_text(h):
-    h = h.split('<p style="font-size:0.9em;color:#555;">From the')[0]
+    h = h.split('<p style="font-size:0.9em;color:#555;">These procedures')[0]
     h = re.sub(r'\\underline\{\\hspace\{[^}]*\}\}', ' ', h)
-    h = re.sub(r'\\(dfrac|strut|times|rightarrow|approx|text)', ' ', h)
+    h = re.sub(r'\\(dfrac|strut|times|rightleftharpoons|rightarrow|approx|text)', ' ', h)
     h = re.sub(r'</(p|li|td|th|h\d|caption|figcaption)>|<br />', ' ', h)
     return norm(html.unescape(re.sub(r'<[^>]+>', '', h)))
 
@@ -35,6 +35,8 @@ for f in sorted(P.glob('*.html')):
     for q in re.findall(r'\\\((.*?)\\\)', h):
         if re.search(r'(?<!\\)[_^%](?!\{)', q):
             bad += 1; print('EQUATION has an unescaped _ ^ or %', f.name, q[:120])
+    if 'answer-space' in h or re.search('[☐⇌⟶]', h):
+        bad += 1; print('will not print in the LibreTexts PDF', f.name)
     try:
         E.fromstring('<r>' + h.replace('&nbsp;', ' ') + '</r>')
     except E.ParseError as e:
