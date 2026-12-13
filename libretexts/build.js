@@ -22,8 +22,8 @@ const unknown = new Set(), figs = new Set();
 const link = h => h.replace(/(?<!")https?:\/\/[^\s<)]+[^\s<).,;]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 function tex(k) { if (typeof k === 'string') k = {t: 'MathRun', o: k};
   const j = a => (a || []).map(tex).join('');
-  if (k.t === 'MathRun') return '\\text{' + String(k.o.text || k.o).replace(/%/g, '\\%').replace(/×/g, '}\\times\\text{').replace(/−/g, '}-\\text{') .replace(/²/g, '}^2\\text{').replace(/³/g, '}^3\\text{').replace(/≈/g, '}\\approx\\text{').replace(/→/g, '}\\rightarrow\\text{')+ '}';
-  if (k.t === 'MathFraction') return `\\dfrac{${j(k.o.numerator)}}{${j(k.o.denominator)}}`;
+  if (k.t === 'MathRun') return '\\text{' + String(k.o.text || k.o).replace(/%/g, '\\%').replace(/_{2,}/g, '}\\underline{\\hspace{3.5em}}\\text{').replace(/_/g, '\\_').replace(/×/g, '}\\times\\text{').replace(/−/g, '}-\\text{') .replace(/²/g, '}^2\\text{').replace(/³/g, '}^3\\text{').replace(/≈/g, '}\\approx\\text{').replace(/→/g, '}\\rightarrow\\text{').replace(/ *([=+]) */g, '}$1\\text{') + '}';   // = and + outside \text so long equations can wrap on phones
+  if (k.t === 'MathFraction') return `\\dfrac{\\strut ${j(k.o.numerator)}}{\\strut ${j(k.o.denominator)}}`;
   if (k.t === 'MathSubScript') return `${j(k.o.children)}_{${j(k.o.subScript)}}`;
   if (k.t === 'MathSuperScript') return `${j(k.o.children)}^{${j(k.o.superScript)}}`;
   unknown.add(k.t); return ''; }
@@ -89,7 +89,7 @@ const PARTS = [['intro','Introduction',/^(Goals)$/],['procedure','Safety and Pro
 const FOOT = '\n<p style="font-size:0.9em;color:#555;">From the <em>CHEM 3B Laboratory Manual</em> by Alexandra Aloia and Daniel Kwasniewski, Fresno City College, CC BY 4.0. The procedures are written for a supervised teaching laboratory.</p>\n';
 fs.rmSync(OUT, {recursive: true, force: true}); fs.mkdirSync(OUT, {recursive: true});
 const book = {title: 'CHEM 3B Laboratory Manual', front: [], chapters: [], back: []}, sizes = [];
-const save = (file, list, shift) => { const h = html(list, shift).split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(') + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
+const save = (file, list, shift) => { const h = html(list, shift).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(') + FOOT; fs.writeFileSync(path.join(OUT, file), h); sizes.push(h.length); return file; };
 LABS.forEach(([name, title], n) => { const ch = {n: n + 1, title, src: name, pages: []}; let cur = null, all = collect(name).filter(p => hl(p) !== 1);
   const bins = {}; for (const p of all) { const lv = hl(p), t = lv ? strip(inline(p.o.children, true)) : ''; const m = lv && PARTS.find(x => x[2].test(t)); if (m) cur = m[0]; if (!cur) throw new Error(name + ': text before Goals');
     (bins[cur] = bins[cur] || []).push(p); }

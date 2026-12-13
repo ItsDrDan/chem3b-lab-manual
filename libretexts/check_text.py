@@ -20,7 +20,8 @@ def word_text(doc):
 
 def page_text(h):
     h = h.split('<p style="font-size:0.9em;color:#555;">From the')[0]
-    h = re.sub(r'\\(dfrac|times|rightarrow|approx|text)', ' ', h)
+    h = re.sub(r'\\underline\{\\hspace\{[^}]*\}\}', ' ', h)
+    h = re.sub(r'\\(dfrac|strut|times|rightarrow|approx|text)', ' ', h)
     h = re.sub(r'</(p|li|td|th|h\d|caption|figcaption)>|<br />', ' ', h)
     return norm(html.unescape(re.sub(r'<[^>]+>', '', h)))
 
@@ -31,6 +32,9 @@ for c in B['chapters']:
     print(c['n'], c['src'], len(d), 'words | only in Word:', dict((a-b).most_common(14)), '| only online:', dict((b-a).most_common(10)))
 for f in sorted(P.glob('*.html')):
     h = f.read_text()
+    for q in re.findall(r'\\\((.*?)\\\)', h):
+        if re.search(r'(?<!\\)[_^%](?!\{)', q):
+            bad += 1; print('EQUATION has an unescaped _ ^ or %', f.name, q[:120])
     try:
         E.fromstring('<r>' + h.replace('&nbsp;', ' ') + '</r>')
     except E.ParseError as e:
