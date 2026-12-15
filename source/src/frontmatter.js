@@ -72,7 +72,7 @@ function safety(){
     'Wear chemical splash goggles at all times while anyone in the room is working with chemicals or glassware. Remove them only when your instructor says it is safe.',
     'Wear a lab coat whenever experiments are in progress. This is a safety requirement, not a dress code.',
     'Cover your legs and feet: no shorts, short skirts, sandals, open-toed shoes, or open-backed shoes.',
-    'Tie back hair longer than shoulder length. Avoid dangling jewelry, scarves, and loose sleeves.',
+    'Tie back hair longer than shoulder length. Avoid dangling jewelry, loose scarves, and loose sleeves. Head coverings are welcome: keep them snug and tucked into your lab coat.',
     'Wear gloves when an experiment tells you to, and remove them before touching your phone, door handles, or your face.',
     'Keep phones and earbuds put away during lab so you can hear instructions and alarms.']);
   grp('Laboratory Conduct',[
@@ -110,7 +110,7 @@ function safety(){
     'Clothing on fire: stop, drop, and roll, or use the safety shower or fire blanket.',
     'Small fire in a container: cover it with a watch glass or larger beaker to smother it, or use the fire extinguisher if you have been trained. Do not use water on burning organic liquids. If a fire is not small and contained, evacuate and pull the fire alarm.']);
   grp('Medical Conditions and Pregnancy',[
-    'If you have a medical condition that could cause sudden loss of consciousness or affect your safety in the laboratory (for example, diabetes, epilepsy, or a heart condition), or if you are or may be pregnant, consult your health care provider and talk with your instructor privately about any accommodations you need.']);
+    'If you have a medical condition that could cause sudden loss of consciousness or affect your safety in the laboratory (for example, diabetes, epilepsy, or a heart condition), or if you are or may be pregnant, consult your health care provider and talk with your instructor privately about any accommodations you need.','If you have a disability accommodation, for example through your college’s disability services office, share it with your instructor early so the lab can be set up for you.']);
   return c;
 }
 
@@ -158,7 +158,7 @@ function notebook(){
   c.push(h3('Before Lab'));
   ['Write the experiment title, the date, and your partner’s name (if any).','Write a short statement of purpose in your own words.','Answer the Pre-Lab Questions.','Prepare any data tables you will need, using the Report Sheet as a guide.'].forEach(s=>c.push(bullet(s)));
   c.push(h3('During Lab'));
-  ['Record all data and observations directly in ink as you work, never on scrap paper to copy later.','Record everything you observe, including colors, odors, precipitates, gas bubbles, temperature changes, and anything unexpected. An observation that seems unimportant may explain a result later.','Record every measurement with its units and with all the digits the instrument gives (see Measurements and Uncertainty).','If you make a mistake, draw a single line through it so it can still be read. Do not erase, use correction fluid, or tear out pages.','Use unknown codes exactly as they are written on the sample.'].forEach(s=>c.push(bullet(s)));
+  ['Record all data and observations directly in ink as you work, never on scrap paper to copy later.','Record everything you observe, including colors, odors, precipitates, gas bubbles, temperature changes, and anything unexpected. An observation that seems unimportant may explain a result later.','If you have trouble telling some colors apart, tell your instructor. A partner can confirm a color change with you, and you can record it as lighter, darker, cloudy, or clear.','Record every measurement with its units and with all the digits the instrument gives (see Measurements and Uncertainty).','If you make a mistake, draw a single line through it so it can still be read. Do not erase, use correction fluid, or tear out pages.','Use unknown codes exactly as they are written on the sample.'].forEach(s=>c.push(bullet(s)));
   c.push(h3('After Lab'));
   ['Show every calculation, with units, at least once. If you use a spreadsheet, write out one example calculation by hand.','Answer the Post-Lab Report questions (Questions and Problems) in complete sentences where a sentence is asked for.','Your data must be your own. Copying data from another student or making up data is academic dishonesty.'].forEach(s=>c.push(bullet(s)));
   return c;
