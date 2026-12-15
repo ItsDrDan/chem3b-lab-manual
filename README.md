@@ -12,11 +12,11 @@ Licensed under [CC BY 4.0](LICENSE): you may share and adapt it, including comme
 
 ## Download
 
-**Full manual:** [PDF (291 pages)](pdf/CHEM3B_Lab_Manual_OER.pdf) · [Word](docx/CHEM3B_Lab_Manual_OER.docx)
+**Full manual:** [PDF (293 pages)](pdf/CHEM3B_Lab_Manual_OER.pdf) · [Word](docx/CHEM3B_Lab_Manual_OER.docx)
 
 | # | Experiment | PDF | Word | Pages |
 |---|---|---|---|---|
-| | Front matter and safety (To the Student, Laboratory Safety, Safety Agreement, Chemical Waste Disposal, Notebooks and Reports, Measurements and Uncertainty) | [PDF](pdf/experiments/00_FrontMatter_Safety.pdf) | in the full manual | i–ix |
+| | Front matter and safety (To the Student, Laboratory Safety, Safety Agreement, Chemical Waste Disposal, Notebooks and Reports, Measurements and Uncertainty) | [PDF](pdf/experiments/00_FrontMatter_Safety.pdf) | in the full manual | i–x |
 | 1 | Functional Groups | [PDF](pdf/experiments/Exp01_FunctionalGroups.pdf) | [Word](docx/experiments/Exp01_FunctionalGroups.docx) | 1–13 |
 | 2 | Structures of Alkanes | [PDF](pdf/experiments/Exp02_StructuresOfAlkanes.pdf) | [Word](docx/experiments/Exp02_StructuresOfAlkanes.docx) | 15–30 |
 | 3 | Hydrocarbons | [PDF](pdf/experiments/Exp03_Hydrocarbons.pdf) | [Word](docx/experiments/Exp03_Hydrocarbons.docx) | 31–46 |
