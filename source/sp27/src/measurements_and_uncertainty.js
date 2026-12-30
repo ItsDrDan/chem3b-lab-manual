@@ -1,0 +1,28 @@
+const {P, bullet, center, h2, title} = require('../lib.js');
+module.exports = [
+title('Measurements and Uncertainty'),
+h2('Recording Measurements', {size: 28, color: '000000', after: 120, before: 280}),
+P('Record all the digits you are certain of, plus one estimated digit. On a scale with markings, estimate between the smallest divisions. For example, a 100-mL graduated cylinder marked every 1 mL is read to the nearest 0.1 mL (for example, 46.3 mL), and a 50-mL buret marked every 0.1 mL is read to the nearest 0.01 mL (for example, 23.47 mL). On a digital balance, record every digit shown, including trailing zeros (12.300 g, not 12.3 g). These digits are the **significant figures** of the measurement.'),
+h2('Significant Figures in Calculations', {size: 28, color: '000000', after: 120, before: 280}),
+bullet('**Multiplying and dividing:** the answer has the same number of significant figures as the measurement with the fewest significant figures.', {after: 20, line: 244, keepLines: false}),
+bullet('**Adding and subtracting:** the answer has the same number of decimal places as the measurement with the fewest decimal places.', {after: 20, line: 244, keepLines: false}),
+bullet('Exact numbers (counted items and defined conversions, such as 1000 mL = 1 L) do not limit significant figures.', {after: 20, line: 244, keepLines: false}),
+bullet('Keep extra digits during a calculation; round only the final answer.', {after: 20, line: 244, keepLines: false}),
+h2('Accuracy, Precision, and Error', {size: 28, color: '000000', after: 120, before: 280}),
+P('**Precision** describes how close repeated measurements are to each other. **Accuracy** describes how close a measurement is to the true or accepted value. Uncertainty comes from two kinds of error:'),
+bullet('**Random error** makes repeated results scatter above and below an average value (for example, estimating the last digit of a buret reading). It limits precision, and it can be reduced by repeating the measurement and averaging.', {after: 20, line: 244, keepLines: false}),
+bullet('**Systematic error** shifts every result in the same direction (for example, a balance that is not zeroed, or product that is still wet when it is weighed). Repeating the measurement does not reveal it; it limits accuracy and must be found by checking the method.', {after: 20, line: 244, keepLines: false}),
+P('A mistake, such as a spill, is not experimental error: repeat the measurement if you can. When you discuss error in a report, name a specific cause and the direction it would push your result.', {before: 80}),
+h2('Useful Calculations', {size: 28, color: '000000', after: 120, before: 280}),
+center('**Percent error** = |experimental value − accepted value| ÷ accepted value × 100%', {keepNext: false}),
+center('**Percent yield** = actual yield ÷ theoretical yield × 100%', {keepNext: false}),
+h2('Sources for Data', {size: 28, color: '000000', after: 120, before: 280}),
+P('Hazard statements follow the Globally Harmonized System (GHS) classification of each chemical, as summarized by PubChem from the European Chemicals Agency C&L Inventory, and the supplier’s Safety Data Sheet (SDS). They describe the pure chemical unless a concentration is given; always read the SDS for the solution you use. Other data come from these sources:', {after: 80}),
+bullet('**Physical constants** (melting point, boiling point, density, solubility, molar mass): PubChem, U.S. National Library of Medicine (https://pubchem.ncbi.nlm.nih.gov); NIST Chemistry WebBook (https://webbook.nist.gov); *CRC Handbook of Chemistry and Physics*.', {after: 20, line: 244, keepLines: false}),
+bullet('**Electronegativities and atomic weights** (Appendices D and F): Pauling values as listed in the PubChem Periodic Table; IUPAC Commission on Isotopic Abundances and Atomic Weights, Standard Atomic Weights (https://www.ciaaw.org).', {after: 20, line: 244, keepLines: false}),
+bullet('**Naming** (Appendices B and C): H. A. Favre and W. H. Powell, *Nomenclature of Organic Chemistry: IUPAC Recommendations and Preferred Names 2013*, Royal Society of Chemistry, 2014.', {after: 20, line: 244, keepLines: false}),
+bullet('**Clinical and nutrition values:** MedlinePlus, U.S. National Library of Medicine (https://medlineplus.gov); NIH Office of Dietary Supplements, Vitamin C Fact Sheet (https://ods.od.nih.gov); StatPearls (NCBI Bookshelf) articles on vitamin deficiencies. Clinical values are typical ranges; each clinical laboratory sets its own.', {after: 20, line: 244, keepLines: false}),
+bullet('**Experiment #6:** P. A. Chyka et al., “Salicylate poisoning: an evidence-based consensus guideline for out-of-hospital management,” *Clinical Toxicology* 45, 95–131 (2007).', {after: 20, line: 244, keepLines: false}),
+bullet('**Experiment #9:** United States Pharmacopeia, Aspirin Tablets and Buffered Aspirin Tablets monographs (free salicylic acid limits); M. J. R. Desborough and D. M. Keeling, “The aspirin story – from willow to wonder drug,” *British Journal of Haematology* 177, 674–683 (2017).', {after: 20, line: 244, keepLines: false}),
+bullet('**Experiment #10:** P. P. Edger et al., “Origin and evolution of the octoploid strawberry genome,” *Nature Genetics* 51, 541–547 (2019).', {after: 20, line: 244, keepLines: false})
+];

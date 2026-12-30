@@ -1,11 +1,11 @@
 # Spring 2027 edition: repo and LibreTexts plan
 
-Started 2026-12-28. Source of the new edition: Alexandra Aloia's Spring 2027 student manual (v213). This file holds no answer keys or unknowns.
+Started 2026-12-28. Source of the new edition: Alexandra Aloia's Spring 2027 student manual, version v222 (Word). This file holds no answer keys or unknowns.
 
 ## Rules
 
 - Student edition only. The Instructor Edition (keys, unknown codes, prep notes) never goes in this public repo or on LibreTexts. LibreTexts PDFs open without sign-in, even for a private book.
-- `source/src/*.js` stays the one source for the Word, PDF, and LibreTexts versions.
+- `source/sp27/` is the one source for the new edition's Word, PDF, and LibreTexts versions. `source/src/` stays the source of the November 2026 edition until the new one replaces it.
 - The website keeps the November 2026 edition until the new one is approved.
 
 ## New order
@@ -43,12 +43,12 @@ Kept in the repo and listed after the main labs, without experiment numbers.
 | Amino Acids, paper chromatography | alternate version, in `drafts/` |
 | Soap; Digestion of Foods; Urinalysis | drafts; need a bench trial and safety review |
 
-These labs mention old experiment numbers, so check every cross-reference when they move.
+Source: `source/sp27/additional/`. Every mention of an experiment number now follows the new order, and each lab it points to still covers that topic. Only the titles and those mentions changed; the Pre-Lab, Report Sheet, and Post-Lab parts keep the November 2026 format.
 
 ## Steps
 
-1. Get the editable Word file (or source) and the figure files for the student edition.
-2. Bring each lab into `source/src/`, with its figures and alt text.
+1. Done: got the editable Word file for the student edition.
+2. Done: every lab, workshop, appendix, and front matter section is in `source/sp27/`, with its figures and alt text. The rebuilt Word file matches v222 (`tools/same_docx.py`: 0 differences; 45,553 words, 195 tables, 216 figures, 9 equations). None of the open fixes are in yet.
 3. Apply the agreed fixes.
 4. Rebuild Word and PDF. Compare the text with the approved student PDF, word for word.
 5. Rebuild `libretexts/pages` with `libretexts/build.js`. Labs now end with "Apply What You Learned," not a Post-Lab Report, so the page split needs updating.

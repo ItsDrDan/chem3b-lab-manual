@@ -1,0 +1,16 @@
+{
+ "title":     {"style":"Heading1","before":0,"after":120,"font":"HF","size":42,"bold":true,"color":"2F5496"},
+ "h2":        {"style":"Heading2","before":320,"after":160,"keepNext":true,"font":"HF","size":36,"bold":true},
+ "h3":        {"style":"Heading3","before":180,"after":80,"keepNext":true,"font":"HF","size":28,"bold":true,"color":"000000"},
+ "h4":        {"style":"Heading4","before":160,"after":100,"keepNext":true,"bold":true,"color":"000000"},
+ "P":         {"before":0,"after":160,"line":264,"keepLines":true},
+ "bullet":    {"style":"ListParagraph","level":0,"after":80,"line":264,"keepLines":true},
+ "step":      {"left":540,"hanging":540,"after":70,"line":264,"keepLines":true},
+ "item":      {"left":360,"hanging":360,"after":120,"line":264,"keepLines":true},
+ "materials": {"left":360,"hanging":360,"after":90,"line":264,"keepLines":true,"keepNext":true},
+ "fig":       {"align":"center","before":120,"after":60,"keepNext":true},
+ "caption":   {"align":"center","after":200,"size":20},
+ "tcaption":  {"align":"center","before":0,"after":80,"line":264,"keepLines":true,"keepNext":true},
+ "center":    {"align":"center","before":0,"after":80,"line":264,"keepLines":true,"keepNext":true},
+ "gap":       {"before":0,"after":160}
+}
