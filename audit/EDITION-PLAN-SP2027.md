@@ -49,9 +49,9 @@ Source: `source/sp27/additional/`. Every mention of an experiment number now fol
 
 1. Done: got the editable Word file for the student edition.
 2. Done: every lab, workshop, appendix, and front matter section is in `source/sp27/`, with its figures and alt text. The rebuilt Word file matches v222 (`tools/same_docx.py`: 0 differences; 45,553 words, 195 tables, 216 figures, 9 equations). None of the open fixes are in yet.
-3. Apply the agreed fixes.
+3. Settled: v222 stays as written unless a newer version arrives. Bench trials and safety office questions are still open.
 4. Rebuild Word and PDF. Compare the text with the approved student PDF, word for word.
-5. Rebuild `libretexts/pages` with `libretexts/build.js`. Labs now end with "Apply What You Learned," not a Post-Lab Report, so the page split needs updating.
+5. Done: `node libretexts/build.js sp27` writes the pages of this edition to `libretexts/sp27/` (109 pages: 12 experiments, 4 workshops, front matter, appendices, and the 4 complete additional labs; drafts and the paper chromatography version stay off LibreTexts). `libretexts/check_sp27.py` finds the same text, figures, tables, and equations as v222. One wording change online: "see page v" became "see Laboratory Safety." The figures load only after this branch is on the website.
 6. Update the private LibreTexts draft, then check pages on a phone and check the full PDF.
 7. Update README, `index.html`, and the textbook's "In the Lab" boxes with the new numbers.
 

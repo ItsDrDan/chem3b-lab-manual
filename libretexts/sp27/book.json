@@ -1,0 +1,587 @@
+{
+ "title": "CHEM 3B Laboratory Manual",
+ "front": [
+  {
+   "title": "To the Student",
+   "file": "front_to_the_student.html"
+  },
+  {
+   "title": "Laboratory Safety",
+   "file": "front_laboratory_safety.html"
+  },
+  {
+   "title": "Chemical Waste Disposal",
+   "file": "front_chemical_waste_disposal.html"
+  },
+  {
+   "title": "Laboratory Notebooks and Reports",
+   "file": "front_laboratory_notebooks_and_reports.html"
+  },
+  {
+   "title": "Measurements and Uncertainty",
+   "file": "front_measurements_and_uncertainty.html"
+  },
+  {
+   "title": "About This Manual",
+   "file": "front_about.html"
+  }
+ ],
+ "chapters": [
+  {
+   "n": null,
+   "title": "Workshop- Organic Molecules",
+   "src": "workshop_organic_molecules",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "workshop_organic_molecules_intro.html"
+    },
+    {
+     "title": "Procedure",
+     "file": "workshop_organic_molecules_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "workshop_organic_molecules_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "workshop_organic_molecules_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "workshop_organic_molecules_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "title": "Essential Lab Skills",
+   "src": "exp01_essential_lab_skills",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp01_essential_lab_skills_intro.html"
+    },
+    {
+     "title": "Procedure",
+     "file": "exp01_essential_lab_skills_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp01_essential_lab_skills_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp01_essential_lab_skills_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp01_essential_lab_skills_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Hydrocarbons",
+   "src": "exp02_hydrocarbons",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp02_hydrocarbons_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp02_hydrocarbons_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp02_hydrocarbons_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp02_hydrocarbons_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp02_hydrocarbons_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Alcohols",
+   "src": "exp03_alcohols",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp03_alcohols_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp03_alcohols_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp03_alcohols_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp03_alcohols_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp03_alcohols_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Amines and Amides",
+   "src": "exp04_amines_and_amides",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp04_amines_and_amides_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp04_amines_and_amides_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp04_amines_and_amides_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp04_amines_and_amides_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp04_amines_and_amides_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Aldehydes and Ketones",
+   "src": "exp05_aldehydes_and_ketones",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp05_aldehydes_and_ketones_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp05_aldehydes_and_ketones_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp05_aldehydes_and_ketones_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp05_aldehydes_and_ketones_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp05_aldehydes_and_ketones_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Carboxylic Acids and Esters",
+   "src": "exp06_carboxylic_acids_and_esters",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp06_carboxylic_acids_and_esters_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp06_carboxylic_acids_and_esters_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp06_carboxylic_acids_and_esters_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp06_carboxylic_acids_and_esters_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp06_carboxylic_acids_and_esters_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Tests for Carbohydrates",
+   "src": "exp07_tests_for_carbohydrates",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp07_tests_for_carbohydrates_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp07_tests_for_carbohydrates_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp07_tests_for_carbohydrates_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp07_tests_for_carbohydrates_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp07_tests_for_carbohydrates_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Lipids",
+   "src": "exp08_lipids",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp08_lipids_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp08_lipids_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp08_lipids_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp08_lipids_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp08_lipids_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Aspirin and Analgesics",
+   "src": "exp09_aspirin_and_analgesics",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp09_aspirin_and_analgesics_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp09_aspirin_and_analgesics_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp09_aspirin_and_analgesics_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp09_aspirin_and_analgesics_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp09_aspirin_and_analgesics_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Nucleic Acids and DNA Extraction",
+   "src": "exp10_nucleic_acids_and_dna_extraction",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp10_nucleic_acids_and_dna_extraction_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp10_nucleic_acids_and_dna_extraction_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp10_nucleic_acids_and_dna_extraction_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp10_nucleic_acids_and_dna_extraction_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp10_nucleic_acids_and_dna_extraction_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Peptides and Proteins",
+   "src": "exp11_peptides_and_proteins",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp11_peptides_and_proteins_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp11_peptides_and_proteins_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp11_peptides_and_proteins_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp11_peptides_and_proteins_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp11_peptides_and_proteins_questions.html"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Vitamins",
+   "src": "exp12_vitamins",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "exp12_vitamins_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "exp12_vitamins_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "exp12_vitamins_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "exp12_vitamins_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "exp12_vitamins_questions.html"
+    }
+   ]
+  },
+  {
+   "n": null,
+   "title": "Workshop- Types of Carbohydrates",
+   "src": "workshop_types_of_carbohydrates",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "workshop_types_of_carbohydrates_intro.html"
+    },
+    {
+     "title": "Procedure",
+     "file": "workshop_types_of_carbohydrates_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "workshop_types_of_carbohydrates_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "workshop_types_of_carbohydrates_report.html"
+    },
+    {
+     "title": "Apply What You Learned",
+     "file": "workshop_types_of_carbohydrates_questions.html"
+    }
+   ]
+  },
+  {
+   "n": null,
+   "title": "Workshop- Chirality Stations",
+   "src": "workshop_chirality_stations",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "workshop_chirality_stations_intro.html"
+    },
+    {
+     "title": "Procedure",
+     "file": "workshop_chirality_stations_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "workshop_chirality_stations_prelab.html"
+    },
+    {
+     "title": "Answer Sheet",
+     "file": "workshop_chirality_stations_report.html"
+    }
+   ]
+  },
+  {
+   "n": null,
+   "title": "Workshop- Carbohydrate Stations",
+   "src": "workshop_carbohydrate_stations",
+   "pages": [
+    {
+     "title": "Goals and Directions",
+     "file": "workshop_carbohydrate_stations_intro.html"
+    },
+    {
+     "title": "Stations 1–5- Open Chains",
+     "file": "workshop_carbohydrate_stations_chains.html"
+    },
+    {
+     "title": "Stations 6–10- Rings",
+     "file": "workshop_carbohydrate_stations_rings.html"
+    }
+   ]
+  }
+ ],
+ "back": [
+  {
+   "title": "Appendix A- Common Laboratory Equipment",
+   "file": "appendix_A.html"
+  },
+  {
+   "title": "Appendix B- Organic Functional Groups",
+   "file": "appendix_B.html"
+  },
+  {
+   "title": "Appendix C- IUPAC Naming Guide",
+   "file": "appendix_C.html"
+  },
+  {
+   "title": "Appendix D- Molecular Shapes and Electronegativity",
+   "file": "appendix_D.html"
+  },
+  {
+   "title": "Appendix E- Biomolecules Reference Sheet",
+   "file": "appendix_E.html"
+  },
+  {
+   "title": "Appendix F- Periodic Table and Reference Data",
+   "file": "appendix_F.html"
+  }
+ ],
+ "additional": [
+  {
+   "n": null,
+   "title": "Additional Lab- Functional Groups",
+   "src": "functional_groups",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "functional_groups_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "functional_groups_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "functional_groups_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "functional_groups_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "functional_groups_questions.html"
+    }
+   ]
+  },
+  {
+   "n": null,
+   "title": "Additional Lab- Structures of Alkanes",
+   "src": "structures_of_alkanes",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "structures_of_alkanes_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "structures_of_alkanes_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "structures_of_alkanes_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "structures_of_alkanes_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "structures_of_alkanes_questions.html"
+    }
+   ]
+  },
+  {
+   "n": null,
+   "title": "Additional Lab- Amino Acids",
+   "src": "amino_acids_tlc",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "amino_acids_tlc_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "amino_acids_tlc_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "amino_acids_tlc_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "amino_acids_tlc_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "amino_acids_tlc_questions.html"
+    }
+   ]
+  },
+  {
+   "n": null,
+   "title": "Additional Lab- Enzymes",
+   "src": "enzymes",
+   "pages": [
+    {
+     "title": "Introduction",
+     "file": "enzymes_intro.html"
+    },
+    {
+     "title": "Safety and Procedure",
+     "file": "enzymes_procedure.html"
+    },
+    {
+     "title": "Pre-Lab Questions",
+     "file": "enzymes_prelab.html"
+    },
+    {
+     "title": "Report Sheet",
+     "file": "enzymes_report.html"
+    },
+    {
+     "title": "Post-Lab Report",
+     "file": "enzymes_questions.html"
+    }
+   ]
+  }
+ ]
+}

@@ -22,4 +22,4 @@ python3 sp27/tools/same_docx.py approved.docx sp27/out/CHEM3B_Lab_Manual_SP2027.
 
 **When a newer Word version arrives:** run `same_docx.py` with the old and new Word files to list what changed, then make those changes in `src/`. `tools/import_docx.py` rebuilds all of `src/` from a Word file and erases hand edits, so use it only if there are none.
 
-The LibreTexts pages still come from the November 2026 source. `libretexts/build.js` needs a new page split, because these labs end with "Apply What You Learned."
+**LibreTexts pages:** from the repo root, run `node libretexts/build.js sp27`, then `python3 libretexts/check_sp27.py manual.docx` to compare them with a Word file (build the additional labs first). Never edit `libretexts/sp27/pages/` by hand. The glossary is still the November 2026 one.

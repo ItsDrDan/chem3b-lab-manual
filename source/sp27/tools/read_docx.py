@@ -23,6 +23,7 @@ class Doc:
             t = ln(k)
             if t == 'r': out.append(''.join(x.text or '' for x in k.iter(M + 't')))
             elif t == 'f': out.append({'f': [self.math(k.find(M + 'num')), self.math(k.find(M + 'den'))]})
+            elif t in ('sSub', 'sSup'): out.append({t: [self.math(k.find(M + 'e')), self.math(k.find(M + t[1:].lower()))]})
             else: self.unknown.add('math ' + t)
         return out
     def image(self, d):
