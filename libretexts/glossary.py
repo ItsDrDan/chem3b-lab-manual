@@ -218,9 +218,12 @@ G = [
 ]
 
 
-def rows():
+# chapter numbers in the Spring 2027 edition (same pages, renumbered 2026-12-30)
+SP27 = {1: 16, 2: 17, 3: 2, 4: 3, 5: 5, 6: 6, 7: 4, 8: 7, 9: 8, 10: 9, 11: 18, 12: 11, 13: 19, 14: 12, 15: 10, 16: 13, 17: 14}
+
+def rows(new=False):
     for ch, words, d in sorted(G, key=lambda e: e[1].split(',')[0].lower()):
-        lab = {'M': 'Measurements and Uncertainty', 'C': 'Appendix C'}.get(ch, f'Section {ch}.1')
+        lab = {'M': 'Measurements and Uncertainty', 'C': 'Appendix C'}.get(ch, f'Section {SP27.get(ch) if new else ch}.1')
         cells = [('Word(s)', words), ('Definition', d), ('Image', '&nbsp;'), ('Caption', '&nbsp;'),
                  ('Link', f'<a href="/@go/page/{PAGE[ch]}">{lab}</a>'), ('Source', '&nbsp;')]
         yield '<tr>' + ''.join(f'<td data-th="{k}">{v}</td>' for k, v in cells) + '</tr>'
@@ -239,4 +242,5 @@ if __name__ == '__main__':
         if not d.endswith('.'):
             bad += 1; print('no period:', words)
     (R / 'glossary.html').write_text('\n'.join(rows()) + '\n')
+    (R / 'sp27/glossary.html').write_text('\n'.join(rows(True)) + '\n')   # the rows on the live page
     print(len(G), 'entries,', len(seen), 'words, problems:', bad)
