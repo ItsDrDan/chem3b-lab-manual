@@ -29,7 +29,7 @@ BOX = re.compile(r'<span style="display:inline-block;width:0.8em[^>]*>(&nbsp;|x)
 def web(files, n):
     out = ''
     for f in files:
-        h = (P/f).read_text().split('<p style="font-size:0.9em;color:#555;">These procedures')[0]
+        h = re.sub(r'<style.*?</style>', '', (P/f).read_text(), flags=re.S).split('<p style="font-size:0.9em;color:#555;">These procedures')[0]
         n[0] += [(s.split('/')[-1], html.unescape(a)) for s, a in re.findall(r'<img src="([^"]*)" alt="([^"]*)"', h)]; n[1] += h.count('<table'); n[2] += h.count('\\(') - h.count('\\(\\rightleftharpoons\\)')
         h = BOX.sub(lambda m: '□' + ('x' if m[1] == 'x' else ''), h).replace('\\(\\rightleftharpoons\\)', '⇌')
         h = re.sub(r'<h\d[^>]*>' + SKIP + r'</h\d>', '', h)
@@ -56,7 +56,7 @@ print('%d characters, %d figures, %d tables, %d equations compared' % tuple(tot)
 listed = [p['file'] for c in B['chapters'] + B['additional'] for p in c['pages']] + [p['file'] for p in B['front'] + B['back']]
 if sorted(listed) != sorted(f.name for f in P.glob('*.html')): say('book.json and pages/ list different files')
 for f in sorted(P.glob('*.html')):
-    h = f.read_text()
+    h = re.sub(r'<style.*?</style>', '', f.read_text(), flags=re.S)   # print sizes only
     seen = re.sub(r'<[^>]+>', '', h)   # descriptions may keep the small Unicode numbers; screen readers read them
     if re.search('[☐☒⇌⟶\u2080-\u2089\u2070-\u207f\u2011\t]', seen): say(f.name, 'has a character the LibreTexts PDF font lacks', set(re.findall('[☐☒⇌⟶\u2080-\u2089\u2070-\u207f\u2011\t]', seen)))
     try: E.fromstring('<r>' + h.replace('&nbsp;', ' ') + '</r>')
