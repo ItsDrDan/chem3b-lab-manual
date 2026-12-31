@@ -12,7 +12,7 @@ def box(title, body, bg="#edf4fb", edge=NAVY, color=NAVY):
 ul = lambda L: "<ul>" + "".join(f"<li>{x}</li>" for x in L) + "</ul>"
 def button(url, text, small=False):
     pad = "12px 22px" if not small else "8px 14px"
-    return f'<a href="{url}" target="_blank" rel="noopener" style="display:inline-block;background:{NAVY};color:#fff;font-weight:bold;text-decoration:none;border-radius:8px;padding:{pad};"><span style="color:#fff;">{text}</span></a>'
+    return f'<a href="{url}" rel="noopener" style="display:inline-block;background:{NAVY};color:#fff;font-weight:bold;text-decoration:none;border-radius:8px;padding:{pad};"><span style="color:#fff;">{text}</span></a>'
 
 # lab folder, title, hands-on chapter (page_ids key) or None, label, summary, goals, picture description
 EXP = [
@@ -90,7 +90,7 @@ def section(l):
              '<p><strong>Hands-on version:</strong> none in this manual. This lab is virtual only.</p>')
     return (FIRST + f'<p>{s}</p>\n<figure style="max-width:560px;margin:0 auto 18px auto;text-align:center;page-break-inside:avoid;break-inside:avoid;"><img src="{IMG.get(d,"IMG:"+d)}" alt="{html.escape(alt)}" style="width:auto;max-width:100%;height:auto;border:1px solid #9fb3c8;border-radius:8px;"></figure>\n'
         + box("What You Will Practice", ul(goals))
-        + box("Open the Virtual Lab", f'<p>{button(url, "Open the virtual lab")}</p>\n<p style="overflow-wrap:anywhere;">Web address: <a href="{url}" target="_blank" rel="noopener">{url}</a></p>\n{hands}\n'
+        + box("Open the Virtual Lab", f'<p>{button(url, "Open the virtual lab")}</p>\n<p style="overflow-wrap:anywhere;">Web address: <a href="{url}" rel="noopener">{url}</a></p>\n{hands}\n'
               f'<p>Anyone can practice here. To use it as a make-up lab, <a href="/@go/page/{ID.get("virtual_how","HOW")}">ask your instructor for a make-up link</a>.</p>', "#eef7ee", "#2e7d32", "#1e5b2e"))
 HOW = (FIRST + '<p>Each virtual lab is a simulation you run in a web browser. The numbered experiments and workshops follow the same procedure, data tables and calculations as the hands-on chapters in this&nbsp;manual.</p>\n'
  + box("When to Use Them", ul(["<strong>Before lab:</strong> learn the steps and the calculations before you work with real chemicals.","<strong>After lab:</strong> review before a quiz or the lab practical.","<strong>Make-up lab:</strong> only when your instructor approves&nbsp;it."]))
@@ -98,8 +98,8 @@ HOW = (FIRST + '<p>Each virtual lab is a simulation you run in a web browser. Th
    "Calculations are checked step by step. After three tries, you can show the&nbsp;answer.","Your work is saved in your browser, so finish on the same device and&nbsp;browser."])
  + '\n<h2>Make-Up Labs</h2>\n<p>Every part of a virtual lab is open for practice. The report you turn in for credit opens only with a <strong>make-up link</strong> from your instructor. You can get the link before or after you do the lab, because your work is&nbsp;saved.</p>\n'
  + box("Not a Replacement for Lab","<p>A virtual lab does not teach you to handle real glassware and chemicals safely, and it does not count as a hands-on experiment. Do not try any of these procedures at&nbsp;home.</p>","#fdf0ef","#c62828","#8a1c1c")
- + box("Open the Virtual Lab Hub", f'<p>{button(HUB,"See all the virtual labs")}</p>\n<p style="overflow-wrap:anywhere;">Web address: <a href="{HUB}" target="_blank" rel="noopener">{HUB}</a></p>',"#eef7ee","#2e7d32","#1e5b2e")
- + f'<p><strong>For instructors:</strong> the <a href="{HUB}faculty.html" target="_blank" rel="noopener">instructor guide</a> explains how to assign a lab, use make-up links and read a&nbsp;report.</p>\n'
+ + box("Open the Virtual Lab Hub", f'<p>{button(HUB,"See all the virtual labs")}</p>\n<p style="overflow-wrap:anywhere;">Web address: <a href="{HUB}" rel="noopener">{HUB}</a></p>',"#eef7ee","#2e7d32","#1e5b2e")
+ + f'<p><strong>For instructors:</strong> the <a href="{HUB}faculty.html" rel="noopener">instructor guide</a> explains how to assign a lab, use make-up links and read a&nbsp;report.</p>\n'
  + '<p><strong>Credits.</strong> The virtual labs were made by Daniel Kwasniewski, Fresno City College, to go with this manual. Their text and pictures are licensed under CC BY&nbsp;4.0.</p>\n')
 subj = "CHEM%203B%20Instructor%20Edition%20request"; body = "Name%3A%0ASchool%3A%0APosition%3A%0ACourse%20I%20teach%3A%0ALink%20to%20my%20school%20directory%20or%20department%20page%3A%0A"
 INS = (FIRST + '<p>An <strong>Instructor Edition</strong> of this manual is available free to instructors and lab staff. It includes instructor notes for the labs and answer keys. It is a working draft, and we welcome corrections and&nbsp;suggestions.</p>\n'

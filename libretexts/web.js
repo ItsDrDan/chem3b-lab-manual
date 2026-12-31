@@ -91,9 +91,32 @@ const title = t => t.replace(/^Workshop: (.*)/, '$1 (Workshop)').replace(/^Addit
 // a screen reader needs a name for the blank corner cell of a table
 const CORNER = {'enzymes_report.html': 'Observation', 'functional_groups_report.html': 'No.'};
 const nameCorners = (h, f) => h.replace(/(<th [^>]*>)(<\/th>)/g, (m, a, b) => { if (!CORNER[f]) throw new Error('Blank table heading in ' + f); return a + CORNER[f] + b; });
+// For the LibreTexts accessibility checker: a data table with no title gets one that only screen readers see, and its columns are listed; an answer box is layout.
+const HIDE = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;';
+const words = h => plain(h.replace(/<br ?\/?>/g, ' ')).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+function answerBox(h) { const end = h.indexOf('</table>') + 8, t = h.slice(0, end);   // an answer box is not data: same look, no table
+  if (/<table/.test(t.slice(6)) || /rowspan/.test(t)) throw new Error('answer box is not simple: ' + t.slice(0, 200));
+  const w = [...t.matchAll(/<col style="(width:[^"]*)"/g)].map(m => m[1]), st = /<table[^>]*?style="([^"]*)"/.exec(t)[1], wide = /colspan/.test(t);   // a label across the box: each row is a box of its own
+  const rows = [...t.matchAll(/<tr style="([^"]*)">([\s\S]*?)<\/tr>/g)].map(r => { let n = 0; const cells = r[2].replace(/<td( colspan="\d+")? style="/g, (m, c) => `<div class="dd-cell" style="display:table-cell;${c ? '' : (w[n++] || '')}`).replace(/<\/td>/g, '</div>');
+    return `<div style="display:table-row;${r[1]}">${cells}</div>`; });
+  const open = x => `<div class="${x ? 'dd-box-row' : 'dd-box'}" style="display:table;box-sizing:border-box;${x ? 'margin-top:-1px;' : ''}${st}">`;
+  return open(false) + (wide ? rows.join('</div>' + open(true)) : rows.join('')) + '</div>' + h.slice(end); }
+function tableNames(h, f) { const count = {}, list = []; let head = '', open = [];
+  for (const m of h.matchAll(/<h[2-5][^>]*>([\s\S]*?)<\/h[2-5]>|<table[^>]*>|<\/table>|<th[ >]|<caption>/g)) {
+    if (m[1] !== undefined) head = words(m[1]); else if (m[0] === '</table>') open.pop();
+    else if (m[0].startsWith('<table')) { const t = {at: m.index, tag: m[0], head, th: false, cap: false}; list.push(t); open.push(t); }
+    else if (m[0] === '<caption>') open[open.length - 1].cap = true; else open[open.length - 1].th = true; }
+  for (const t of list) if (t.th && !t.cap) { t.n = count[t.head] = (count[t.head] || 0) + 1; }
+  for (const t of list.reverse()) { const rest = h.slice(t.at + t.tag.length); let tag = t.tag, cap = '';
+    if (!t.th) { h = h.slice(0, t.at) + answerBox(h.slice(t.at)); continue; }
+    { const row = (/<thead>[\s\S]*?<tr[\s\S]*?<\/tr>/.exec(rest) || [''])[0], cols = [...row.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map(x => words(x[1])).filter(Boolean);
+      if (cols.length) tag = tag.replace('<table', `<table summary="Columns: ${cols.join('; ').replace(/"/g, '&quot;')}"`);
+      if (!t.cap) cap = `<caption style="${HIDE}">${t.head || 'Table on this page'}${count[t.head] > 1 ? `, table ${t.n} of ${count[t.head]}` : ''}</caption>`; }
+    h = h.slice(0, t.at) + tag + cap + rest; }
+  return h; }
 function finish(home, book) { const dir = path.join(home, 'pages'), ids = JSON.parse(fs.readFileSync(path.join(home, 'page_ids.json'))), chap = {}, has = {}, H = {};
   for (const c of book.chapters.concat(book.additional)) c.pages.forEach(p => { chap[p.file] = c; });
-  for (const f of fs.readdirSync(dir)) { let h = fs.readFileSync(path.join(dir, f), 'utf8'); if (f === 'front_about.html') h = about(h); H[f] = anchors(nameCorners(joinTables(style(h, f)), f)); has[f] = new Set([...H[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1])); }
+  for (const f of fs.readdirSync(dir)) { let h = fs.readFileSync(path.join(dir, f), 'utf8'); if (f === 'front_about.html') h = about(h); H[f] = anchors(tableNames(nameCorners(joinTables(style(h, f)), f), f)).replace(/ target="_blank"/g, ''); has[f] = new Set([...H[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1])); }
   const ctx = {ids, chap, has, book, miss: []};
   for (const f in H) fs.writeFileSync(path.join(dir, f), links(H[f], f, ctx));
   return ctx.miss; }
