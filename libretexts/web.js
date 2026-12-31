@@ -88,9 +88,12 @@ const joinTables = h => { const X = '(?:(?!</table>|</thead>)[\\s\\S])*', RE = n
   while (RE.test(h)) h = h.replace(RE, '$1$2$3'); return h; };
 const title = t => t.replace(/^Workshop: (.*)/, '$1 (Workshop)').replace(/^Additional Lab: (.*)/, '$1 (Extra Lab)').replace(/^(Appendix [A-F]): /, '$1. ');
 
+// a screen reader needs a name for the blank corner cell of a table
+const CORNER = {'enzymes_report.html': 'Observation', 'functional_groups_report.html': 'No.'};
+const nameCorners = (h, f) => h.replace(/(<th [^>]*>)(<\/th>)/g, (m, a, b) => { if (!CORNER[f]) throw new Error('Blank table heading in ' + f); return a + CORNER[f] + b; });
 function finish(home, book) { const dir = path.join(home, 'pages'), ids = JSON.parse(fs.readFileSync(path.join(home, 'page_ids.json'))), chap = {}, has = {}, H = {};
   for (const c of book.chapters.concat(book.additional)) c.pages.forEach(p => { chap[p.file] = c; });
-  for (const f of fs.readdirSync(dir)) { let h = fs.readFileSync(path.join(dir, f), 'utf8'); if (f === 'front_about.html') h = about(h); H[f] = anchors(joinTables(style(h, f))); has[f] = new Set([...H[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1])); }
+  for (const f of fs.readdirSync(dir)) { let h = fs.readFileSync(path.join(dir, f), 'utf8'); if (f === 'front_about.html') h = about(h); H[f] = anchors(nameCorners(joinTables(style(h, f)), f)); has[f] = new Set([...H[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1])); }
   const ctx = {ids, chap, has, book, miss: []};
   for (const f in H) fs.writeFileSync(path.join(dir, f), links(H[f], f, ctx));
   return ctx.miss; }

@@ -34,7 +34,8 @@ BOX = re.compile(r'<span style="display:inline-block;width:0.8em[^>]*>(&nbsp;|x)
 def web(files, n):
     out = ''
     for f in files:
-        h = re.sub(r'<style.*?</style>', '', (P/f).read_text(), flags=re.S).split('<p style="font-size:0.9em;color:#555;">These procedures')[0]
+        h = re.sub(r'<style.*?</style>', '', re.sub(r'(<th [^>]*>)(Observation|No\.)(?=</th>)', r'\1', (P/f).read_text()) if f in ('enzymes_report.html', 'functional_groups_report.html') else (P/f).read_text(), flags=re.S)   # names web.js adds to blank corner cells
+        h = h.split('<p style="font-size:0.9em;color:#555;">These procedures')[0]
         n[0] += [(s.split('/')[-1], html.unescape(a)) for s, a in re.findall(r'<img src="([^"]*)" alt="([^"]*)"', h)]; n[1] += h.count('<table'); n[2] += h.count('\\(') - h.count('\\(\\rightleftharpoons\\)')
         h = BOX.sub(lambda m: '□' + ('x' if m[1] == 'x' else ''), h).replace('\\(\\rightleftharpoons\\)', '⇌')
         h = re.sub(r'<h\d[^>]*>' + SKIP + r'</h\d>', '', h)
