@@ -86,7 +86,7 @@ function about(h) { for (const [a, b] of ABOUT.concat(RENAME)) { if (!(a.test ? 
 // A table that the Word file splits for the printed page (same heading row again, no caption) stays one table online.
 const joinTables = h => { const X = '(?:(?!</table>|</thead>)[\\s\\S])*', RE = new RegExp(`(<table[^>]*>(?:<caption>${X}?</caption>)?<colgroup>${X}?</colgroup>)(<thead>${X}</thead>)((?:(?!</table>)[\\s\\S])*)</tbody></table></div>\\s*<div style="overflow-x:auto[^>]*><table[^>]*><colgroup>${X}?</colgroup>\\2<tbody>`);
   while (RE.test(h)) h = h.replace(RE, '$1$2$3'); return h; };
-const title = t => t.replace(/^Workshop: (.*)/, '$1 (Workshop)').replace(/^Additional Lab: (.*)/, '$1 (Extra Lab)').replace(/^(Appendix [A-F]): /, '$1. ');
+const title = t => t.replace(/^Workshop: (.*)/, '$1 (Workshop)').replace(/^Extra Lab: (.*)/, '$1 (Extra Lab)').replace(/^(Appendix [A-F]): /, '$1. ');
 
 // a screen reader needs a name for the blank corner cell of a table
 const CORNER = {'enzymes_report.html': 'Observation', 'functional_groups_report.html': 'No.'};

@@ -21,7 +21,7 @@ function dataTable(widths,head,rows,h){
   return new Table({width:{size:widths.reduce((a,b)=>a+b,0),type:WidthType.DXA},columnWidths:widths,layout:TableLayoutType.FIXED,rows:[hdr,...body]});
 }
 const c=[];
-c.push(title('Additional Lab: Functional Groups'));
+c.push(title('Extra Lab: Functional Groups'));
 c.push(h3('Goals',{before:0}));
 ['Build three-dimensional models of organic compounds and draw them in different two-dimensional formats.',
  'Identify the functional group in a compound drawn in any of these formats.',

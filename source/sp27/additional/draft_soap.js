@@ -1,7 +1,7 @@
 const L=require('../../lablib.js'); const {checkRow,P,title,h2,h3,h4,bullet,step,sub,materials,note,caution,img,table,space,nameBlock,build,W,D}=L;
 const F=process.argv[2]+'/'; const OUT=process.argv[3]; const {AlignmentType}=D;
 const c=[];
-c.push(title('Additional Lab (Draft): Making and Testing Soap'));
+c.push(title('Extra Lab (Draft): Making and Testing Soap'));
 c.push(h3('Goals',{before:0}));
 ['Make soap by heating a fat (coconut oil) with sodium hydroxide, and separate the soap by salting out.','Write the equation for the saponification of a triacylglycerol.','Compare the pH, foaming, and behavior in hard water and in acid of soap and a synthetic detergent.','Observe how soap and detergent form emulsions with oil, and relate micelles to cleaning and to the digestion of fats.'].forEach(s=>c.push(bullet(s)));
 c.push(h2('Introduction'));

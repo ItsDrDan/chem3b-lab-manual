@@ -1,10 +1,10 @@
 [
- {"file": "functional_groups", "title": "Additional Lab: Functional Groups", "status": "complete"},
- {"file": "structures_of_alkanes", "title": "Additional Lab: Structures of Alkanes", "status": "complete"},
- {"file": "amino_acids_tlc", "title": "Additional Lab: Amino Acids", "status": "complete"},
- {"file": "enzymes", "title": "Additional Lab: Enzymes", "status": "complete"},
- {"file": "amino_acids_paper", "title": "Additional Lab: Amino Acids (Paper Chromatography)", "status": "alternate version"},
- {"file": "draft_soap", "title": "Additional Lab (Draft): Making and Testing Soap", "status": "draft"},
- {"file": "draft_digestion", "title": "Additional Lab (Draft): Digestion of Foods", "status": "draft"},
- {"file": "draft_urinalysis", "title": "Additional Lab (Draft): Urinalysis", "status": "draft"}
+ {"file": "functional_groups", "title": "Extra Lab: Functional Groups", "status": "complete"},
+ {"file": "structures_of_alkanes", "title": "Extra Lab: Structures of Alkanes", "status": "complete"},
+ {"file": "amino_acids_tlc", "title": "Extra Lab: Amino Acids", "status": "complete"},
+ {"file": "enzymes", "title": "Extra Lab: Enzymes", "status": "complete"},
+ {"file": "amino_acids_paper", "title": "Extra Lab: Amino Acids (Paper Chromatography)", "status": "alternate version"},
+ {"file": "draft_soap", "title": "Extra Lab (Draft): Making and Testing Soap", "status": "draft"},
+ {"file": "draft_digestion", "title": "Extra Lab (Draft): Digestion of Foods", "status": "draft"},
+ {"file": "draft_urinalysis", "title": "Extra Lab (Draft): Urinalysis", "status": "draft"}
 ]

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November 2026 edition · CHEM 3B Laboratory Manual (OER)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Open (CC BY 4.0) laboratory manual with 15 experiments and two workshops in introductory organic and biological chemistry, by Alexandra Aloia and Daniel Kwasniewski.">
+<style>
+/* Fresno City College web palette (FCC Manual of Graphic Standards): #8D191B #A80000 #333333 #58595B #DDDEE0 #000000 */
+:root{--maroon:#8D191B;--red:#A80000;--ink:#333333;--muted:#58595B;--line:#DDDEE0;--bg:#f4f4f5;--card:#fff;--tint:#f8eded}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--red)}
+a:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--maroon);color:#fff;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.topbar a{color:#fff;text-decoration:none}.topbar a:hover{text-decoration:underline}
+.brand{background:#fff;border-bottom:4px solid var(--red)}
+.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand img{height:65px;width:auto;max-width:100%;display:block}
+.brand .fallback{font:700 1.6rem/1 Georgia,"Times New Roman",serif;color:var(--maroon)}
+.dept{color:var(--muted);font-weight:600;font-size:.95rem;text-align:right}
+header{background:var(--card);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.watermark{position:absolute;pointer-events:none;user-select:none;opacity:.1;width:min(420px,44vw);right:-60px;top:50%;transform:translateY(-50%)}
+.hero{padding:30px 0 32px}
+h1{margin:0 0 6px;font-size:2rem;line-height:1.15;color:var(--maroon)}
+.sub{margin:0 0 10px;font-size:1.1rem;color:var(--muted)}
+.authors{margin:0 0 18px;font-weight:600}
+.full{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid var(--red);white-space:nowrap;transition:background .15s,color .15s}
+.btn small{font-weight:400;opacity:.85}
+.btn.pdf{background:var(--red);color:#fff}
+.btn.pdf:hover{background:var(--maroon);border-color:var(--maroon)}
+.btn.doc{background:#fff;color:var(--red)}
+.btn.doc:hover{background:var(--tint)}
+.links .btn{justify-content:center}.links .btn.pdf{min-width:112px}.links .btn.doc{min-width:72px}
+.btn.big{padding:10px 18px;font-size:1.05rem}
+h2{font-size:1.3rem;margin:34px 0 10px;color:var(--maroon);padding-bottom:6px;border-bottom:2px solid var(--line)}
+ol.labs{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;overflow:hidden}
+.lab{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line)}
+.lab:first-child{border-top:0}
+.lab:hover{background:#fbf7f7}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.extra .num{background:var(--line);color:var(--ink)}
+.title{flex:1;font-weight:600}
+.title small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.links{display:flex;gap:8px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:14px 18px}
+.note p{margin:.4em 0}
+footer{background:var(--ink);color:#fff;font-size:.9rem;margin-top:40px}
+footer .wrap{padding-top:24px;padding-bottom:30px}
+footer a{color:#fff}
+footer p{margin:.3em 0}
+footer .tm{color:var(--line);font-size:.8rem}
+.kicker{margin:0 0 6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;padding:14px 16px;text-decoration:none;color:var(--ink);min-height:44px;transition:box-shadow .15s}
+.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.card strong{display:block;color:var(--maroon)}
+.card span{font-size:.9rem;color:var(--muted)}
+.when{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:700px){
+ .watermark{width:260px;right:-90px;opacity:.07}
+ .hero{padding:24px 0}
+ h1{font-size:1.6rem}
+ .dept{text-align:left}
+ .lab{flex-wrap:wrap} .links{width:100%;padding-left:48px} .links .btn{flex:1;justify-content:center}
+ .cards{grid-template-columns:1fr}
+}
+.hero.split{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:center}
+.hero.split img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.draft{display:inline-block;background:#fff8e1;border:1px solid #e8c766;color:#5c4400;border-radius:6px;padding:4px 10px;font-size:.9rem;margin-bottom:18px}
+blockquote{margin:.6em 0;padding:8px 14px;border-left:4px solid var(--red);background:var(--tint)}
+@media (max-width:700px){.hero.split{grid-template-columns:1fr}.hero.split img{max-width:320px;order:-1}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Fresno City College · <a href="https://www.fresnocitycollege.edu/academics/divisions/math-science-and-engineering-division/chemistry.html">Chemistry Department</a></span><a href="https://www.fresnocitycollege.edu/">fresnocitycollege.edu</a></div></div>
+<div class="brand"><div class="wrap">
+<a href="https://www.fresnocitycollege.edu/"><img src="https://www.fresnocitycollege.edu/_files/images/headerlogo.png" alt="Fresno City College" width="482" height="65" onerror="this.outerHTML='&lt;span class=&quot;fallback&quot;&gt;Fresno City College&lt;/span&gt;'"></a>
+<span class="dept">CHEM 3B · Open Educational Resource</span>
+</div></div>
+<header><img class="watermark" src="https://itsdrdan.github.io/textbook/figures/brand/2024RamHeadLogo.20241203184544130.png" alt="" aria-hidden="true">
+<div class="wrap"><div class="hero split">
+<div>
+<p class="kicker">CHEM 3B · Fresno City College · Open lab manual</p>
+<h1>CHEM 3B Laboratory Manual: November 2026 edition</h1>
+<p class="sub">Introductory Organic and Biological Chemistry: 15 experiments and 2 workshops</p>
+<p class="authors">Alexandra Aloia and Daniel Kwasniewski, Ph.D.</p>
+<div class="draft">This is the earlier edition. Its lab numbers do not match the current manual. <a href="./">Go to the Spring 2027 edition</a></div>
+<div class="full">
+<a class="btn pdf big" href="pdf/CHEM3B_Lab_Manual_OER.pdf">Full manual PDF <small>293 pp · 13.1 MB</small></a>
+<a class="btn doc big" href="docx/CHEM3B_Lab_Manual_OER.docx" download>Word <small>9.6 MB</small></a>
+</div>
+</div>
+<img src="source/fig/cover/cover_dan.png" alt="Cover drawing of cartoon molecules" width="782" height="604">
+</div></div></header>
+<main class="wrap">
+<h2>Experiments</h2>
+<p>Each experiment has Goals, an Introduction, Hazards and Safety, Waste Instructions, the Procedure, Pre-Lab Questions, a Report Sheet, and Questions and Problems. The single-lab PDFs keep the manual's page numbers.</p>
+<ol class="labs">
+<li class="lab extra"><span class="num">i</span><span class="title">Front Matter and Safety<small>To the Student, Laboratory Safety, Safety Agreement, Waste, Notebooks, Measurements · pp. i–x</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/00_FrontMatter_Safety.pdf">PDF <small>0.4 MB</small></a></span></li>
+<li class="lab"><span class="num">1</span><span class="title">Functional Groups<small>pp. 1–13</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp01_FunctionalGroups.pdf">PDF <small>1.3 MB</small></a><a class="btn doc" href="docx/experiments/Exp01_FunctionalGroups.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">2</span><span class="title">Structures of Alkanes<small>pp. 15–30</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp02_StructuresOfAlkanes.pdf">PDF <small>0.9 MB</small></a><a class="btn doc" href="docx/experiments/Exp02_StructuresOfAlkanes.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">3</span><span class="title">Hydrocarbons<small>pp. 31–46</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp03_Hydrocarbons.pdf">PDF <small>0.8 MB</small></a><a class="btn doc" href="docx/experiments/Exp03_Hydrocarbons.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">4</span><span class="title">Alcohols and Phenols<small>pp. 47–62</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp04_AlcoholsPhenols.pdf">PDF <small>1.0 MB</small></a><a class="btn doc" href="docx/experiments/Exp04_AlcoholsPhenols.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">5</span><span class="title">Aldehydes and Ketones<small>pp. 63–79</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp05_AldehydesKetones.pdf">PDF <small>0.7 MB</small></a><a class="btn doc" href="docx/experiments/Exp05_AldehydesKetones.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">6</span><span class="title">Carboxylic Acids and Esters<small>pp. 81–93</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp06_CarboxylicAcidsEsters.pdf">PDF <small>0.9 MB</small></a><a class="btn doc" href="docx/experiments/Exp06_CarboxylicAcidsEsters.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">7</span><span class="title">Amines and Amides<small>pp. 95–109</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp07_AminesAmides.pdf">PDF <small>0.8 MB</small></a><a class="btn doc" href="docx/experiments/Exp07_AminesAmides.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">8</span><span class="title">Tests for Carbohydrates<small>pp. 111–125</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp08_TestsForCarbohydrates.pdf">PDF <small>0.6 MB</small></a><a class="btn doc" href="docx/experiments/Exp08_TestsForCarbohydrates.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">9</span><span class="title">Lipids<small>pp. 127–138</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp09_Lipids.pdf">PDF <small>0.6 MB</small></a><a class="btn doc" href="docx/experiments/Exp09_Lipids.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">10</span><span class="title">Aspirin and Analgesics<small>pp. 139–152</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp10_Aspirin.pdf">PDF <small>0.9 MB</small></a><a class="btn doc" href="docx/experiments/Exp10_Aspirin.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">11</span><span class="title">Amino Acids<small>pp. 153–166</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp11_AminoAcids.pdf">PDF <small>1.1 MB</small></a><a class="btn doc" href="docx/experiments/Exp11_AminoAcids.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">12</span><span class="title">Peptides and Proteins<small>pp. 167–180</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp12_PeptidesProteins.pdf">PDF <small>0.9 MB</small></a><a class="btn doc" href="docx/experiments/Exp12_PeptidesProteins.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">13</span><span class="title">Enzymes<small>pp. 181–194</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp13_Enzymes.pdf">PDF <small>1.4 MB</small></a><a class="btn doc" href="docx/experiments/Exp13_Enzymes.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">14</span><span class="title">Vitamins<small>pp. 195–209</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp14_Vitamins.pdf">PDF <small>0.6 MB</small></a><a class="btn doc" href="docx/experiments/Exp14_Vitamins.docx" download>Word</a></span></li>
+<li class="lab"><span class="num">15</span><span class="title">Nucleic Acids and DNA Extraction<small>pp. 211–229</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Exp15_NucleicAcids.pdf">PDF <small>1.4 MB</small></a><a class="btn doc" href="docx/experiments/Exp15_NucleicAcids.docx" download>Word</a></span></li>
+<li class="lab extra"><span class="num">W</span><span class="title">Workshop: Types of Carbohydrates<small>Model building: monosaccharides, disaccharides, polysaccharides · pp. 231–246</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Workshop_Carbohydrates.pdf">PDF <small>1.2 MB</small></a><a class="btn doc" href="docx/experiments/Workshop_Carbohydrates.docx" download>Word</a></span></li>
+<li class="lab extra"><span class="num">W</span><span class="title">Workshop: Chirality Stations<small>Directions and the 20-station answer sheet · pp. 247–254</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/Workshop_Chirality.pdf">PDF <small>0.2 MB</small></a><a class="btn doc" href="docx/experiments/Workshop_Chirality.docx" download>Word</a></span></li>
+<li class="lab extra"><span class="num">A</span><span class="title">Appendices A–F<small>Equipment, functional groups, IUPAC naming, shapes and electronegativity, biomolecules, periodic table · pp. 255–277</small></span>
+<span class="links"><a class="btn pdf" href="pdf/experiments/16_Appendices.pdf">PDF <small>1.8 MB</small></a></span></li>
+</ol>
+
+<h2>Alternate version</h2>
+<ol class="labs"><li class="lab extra"><span class="num">11</span><span class="title">Amino Acids, paper chromatography version<small>The earlier version of Experiment 11, using chromatography paper instead of cellulose TLC plates. Kept for courses without TLC plates.</small></span>
+<span class="links"><a class="btn doc" href="drafts/Exp11_AminoAcids_PaperChromatography_ALTERNATE.docx" download>Word</a></span></li></ol>
+
+<h2>License and attribution</h2>
+<div class="note">
+<p>This manual is an open educational resource under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. You may share and adapt it, including commercially, as long as you give credit and say what you changed.</p>
+<blockquote><em>CHEM 3B Laboratory Manual: Introductory Organic and Biological Chemistry</em> by Alexandra Aloia and Daniel Kwasniewski, CC BY 4.0. https://itsdrdan.github.io/chem3b-lab-manual/</blockquote>
+<p><strong>Safety:</strong> the procedures are written for a supervised teaching laboratory. Check every chemical, concentration and waste instruction against your own institution's safety rules and Safety Data Sheets before you use them.</p>
+<p>Source files (Word generator and figures) are on <a href="https://github.com/ItsDrDan/chem3b-lab-manual">GitHub</a>.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<p>CHEM 3B Laboratory Manual · CC BY 4.0 · <a href="https://github.com/ItsDrDan/chem3b-lab-manual">GitHub</a></p>
+<p class="tm">The Fresno City College name and logos belong to Fresno City College and are not covered by this manual's Creative Commons license.</p>
+</div></footer>
+</body>
+</html>

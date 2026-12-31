@@ -3,7 +3,7 @@ const F=process.argv[2]+'/'; const OUT=process.argv[3];
 const {AlignmentType}=D;
 const c=[];
 const sec=(t,n)=>[{t:'*'+t+'*',span:n,shade:'F2F2F2',bold:true,align:AlignmentType.CENTER}];
-c.push(title('Additional Lab (Draft): Digestion of Foods'));
+c.push(title('Extra Lab (Draft): Digestion of Foods'));
 c.push(h3('Goals',{before:0}));
 ['Follow a meal through the three places where digestion happens: the mouth, the stomach, and the small intestine.',
  'Observe the digestion of protein by pepsin (stomach) and by pancreatic enzymes (small intestine), and explain why each enzyme works only where it does.',
@@ -14,10 +14,10 @@ c.push(h3('Goals',{before:0}));
 c.push(h2('Introduction'));
 c.push(h3('A. Digestion: Stage I of Catabolism',{before:120}));
 c.push(P('The food you eat is made mostly of large molecules: starch (a polysaccharide), proteins, and fats (triacylglycerols). These molecules are too large to pass through the wall of the small intestine into the blood. **Digestion** is Stage I of catabolism: enzymes **hydrolyze** the large molecules into small ones that can be absorbed. In every case, water is added across a bond (a glycosidic bond, a peptide bond, or an ester bond) and the bond breaks. The enzymes that do this are called **hydrolases**.'));
-c.push(P('Each part of the digestive tract has its own pH and its own enzymes (Table 1). Recall from the Enzymes additional lab that every enzyme has an **optimum pH** and an **optimum temperature** (about 37 °C for human enzymes). An enzyme works only where the pH is close to its optimum. You already studied the first stage of starch digestion (amylase) in that lab, and acid hydrolysis of sucrose or starch in Experiment #7. In this experiment, you will follow the other two main foods, **protein** and **fat**, through the stomach and the small intestine.',{keepNext:true}));
+c.push(P('Each part of the digestive tract has its own pH and its own enzymes (Table 1). Recall from the Enzymes extra lab that every enzyme has an **optimum pH** and an **optimum temperature** (about 37 °C for human enzymes). An enzyme works only where the pH is close to its optimum. You already studied the first stage of starch digestion (amylase) in that lab, and acid hydrolysis of sucrose or starch in Experiment #7. In this experiment, you will follow the other two main foods, **protein** and **fat**, through the stomach and the small intestine.',{keepNext:true}));
 c.push(P('**Table 1: Where Foods Are Digested**',{align:AlignmentType.CENTER,after:80,keepNext:true}));
 c.push(table([1900,1300,3060,3100],[['Location','pH','Enzymes and helpers','What happens'],
- ['Mouth','About 7','Salivary amylase','Starch begins to be hydrolyzed to dextrins and maltose (Enzymes additional lab).'],
+ ['Mouth','About 7','Salivary amylase','Starch begins to be hydrolyzed to dextrins and maltose (Enzymes extra lab).'],
  ['Stomach','About 2','HCl, pepsin','HCl denatures proteins and turns on pepsin. Pepsin hydrolyzes proteins into smaller polypeptides. Amylase stops working.'],
  ['Small intestine','About 6–7.5','Pancreatic enzymes (trypsin, chymotrypsin, lipase, amylase); bile salts from the gallbladder; enzymes on the intestinal wall','Polypeptides are hydrolyzed to amino acids, fats to monoacylglycerols and fatty acids, and the rest of the starch to glucose. Bile salts emulsify fat.']],{firstColBold:true}));
 c.push(h3('B. Digestion of Proteins'));
@@ -36,7 +36,7 @@ c.push(P('Fat does not dissolve in water, so in the intestine it forms large dro
 c.push(h4('Following Fat Digestion in Part B'));
 c.push(P('In Part B, the fat is the butterfat in whole milk. The milk is made slightly basic with sodium carbonate (Na_{2}CO_{3}), and the indicator **phenolphthalein** is added. Phenolphthalein is **pink** in basic solution and **colorless** in neutral or acidic solution. As lipase hydrolyzes the fat, **fatty acids** (carboxylic acids) are released. They neutralize the base, the pH drops, and the pink color **fades** until the milk is white again. The faster the pink fades, the faster the fat is being digested. The enzyme source is **pancreatin**, a commercial mixture of the enzymes in pancreatic juice (lipase, trypsin, chymotrypsin, and amylase); you will also use it in Part A to digest protein.'));
 c.push(h3('D. Enzymes Stop Working When They Are Denatured'));
-c.push(P('Enzymes are proteins, so anything that denatures a protein also destroys an enzyme’s activity (Experiment #11 and the Enzymes additional lab). Boiling breaks the hydrogen bonds and other interactions that hold the enzyme’s shape. The active site loses its shape and can no longer bind the substrate, so the reaction stops. A pH far from the optimum does the same thing by changing the charges on the R groups. In this experiment, a **boiled enzyme** is used as a control in Parts A and B. A tube with **no enzyme** is also included, to show that the acid, base, or bile salts alone do not digest the food.'));
+c.push(P('Enzymes are proteins, so anything that denatures a protein also destroys an enzyme’s activity (Experiment #11 and the Enzymes extra lab). Boiling breaks the hydrogen bonds and other interactions that hold the enzyme’s shape. The active site loses its shape and can no longer bind the substrate, so the reaction stops. A pH far from the optimum does the same thing by changing the charges on the R groups. In this experiment, a **boiled enzyme** is used as a control in Parts A and B. A tube with **no enzyme** is also included, to show that the acid, base, or bile salts alone do not digest the food.'));
 
 // ---------------- Hazards
 c.push(h3('Hazards and Safety Instructions'));
@@ -93,7 +93,7 @@ c.push(step('B.4','Add 1 mL of the solution shown in Table 4 to each tube, one r
 c.push(step('B.5','Check the tubes every 2 minutes for 30 minutes, comparing each one with tube 4. Record the time at which the pink color has completely disappeared (the milk is white), or “more than 30 min.”'));
 c.push(step('B.6','After 30 minutes, use a stirring rod to touch a drop from each tube to pH paper. Record the pH. Decide in which tubes the fat was hydrolyzed.'));
 c.push(h3('C. Following a Meal'));
-c.push(step('C.1','A student eats a cheeseburger: the bun is mostly starch, and the beef and cheese contain protein and fat. Using Table 1, your results from Parts A and B, and your results from the Enzymes additional lab, complete the table for Part C on the report sheet: where the digestion of each food begins, the enzyme(s), the pH there, and the small molecules that are finally absorbed.'));
+c.push(step('C.1','A student eats a cheeseburger: the bun is mostly starch, and the beef and cheese contain protein and fat. Using Table 1, your results from Parts A and B, and your results from the Enzymes extra lab, complete the table for Part C on the report sheet: where the digestion of each food begins, the enzyme(s), the pH there, and the small molecules that are finally absorbed.'));
 
 // ---------------- Dry-lab data
 c.push(h3('Dry-Lab Option: Sample Class Data'));

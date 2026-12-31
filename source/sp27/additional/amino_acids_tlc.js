@@ -4,7 +4,7 @@ const {Paragraph,AlignmentType}=D; const M=D; const R=s=>new M.MathRun(s); const
 const Rf=()=>new M.MathSubScript({children:[R('R')],subScript:[R('f')]});
 const mathP=(kids,o={})=>new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:120,after:o.after??200},keepNext:o.keepNext,children:[new M.Math({children:kids})]});
 const c=[];
-c.push(title('Additional Lab: Amino Acids'));
+c.push(title('Extra Lab: Amino Acids'));
 c.push(h3('Goals',{before:0}));
 ['Build models of amino acids and draw them as zwitterions and as the ions that form in acidic and basic solutions.',
  'Use the R group to classify an amino acid as nonpolar, polar neutral, acidic, or basic, and as hydrophobic or hydrophilic.',

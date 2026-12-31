@@ -2,7 +2,7 @@ const L=require('../../lablib.js'); const {P,title,h2,h3,h4,bullet,step,sub,mate
 const F=process.argv[2]+'/'; const OUT=process.argv[3];
 const {AlignmentType}=D;
 const c=[];
-c.push(title('Additional Lab: Enzymes'));
+c.push(title('Extra Lab: Enzymes'));
 c.push(h3('Goals',{before:0}));
 ['Describe how an enzyme acts as a catalyst in a biological reaction.',
  'Follow the hydrolysis of starch by the enzyme amylase with the iodine test.',

@@ -4,7 +4,7 @@ const {Paragraph,AlignmentType}=D; const M=D; const R=s=>new M.MathRun(s); const
 const Rf=()=>new M.MathSubScript({children:[R('R')],subScript:[R('f')]});
 const mathP=(kids,o={})=>new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:120,after:o.after??200},keepNext:o.keepNext,children:[new M.Math({children:kids})]});
 const c=[];
-c.push(title('Additional Lab: Amino Acids (Paper Chromatography)'));
+c.push(title('Extra Lab: Amino Acids (Paper Chromatography)'));
 c.push(h3('Goals',{before:0}));
 ['Build models of amino acids and draw them as zwitterions and as the ions that form in acidic and basic solutions.',
  'Use the R group to classify an amino acid as nonpolar, polar neutral, acidic, or basic, and as hydrophobic or hydrophilic.',
@@ -62,7 +62,7 @@ c.push(bullet('**Broken glass box:** used glass capillary tubes.'));
 c.push(bullet('**Model kits:** take your models apart and return every piece to the kit.'));
 // Procedure
 c.push(h2('Procedure',{before:360}));
-c.push(note('Instructor Notes:','**Alternate version of the Amino Acids additional lab, for courses without cellulose TLC plates.** Aspartic acid gives a very faint spot. Have students apply twice as many applications of aspartic acid as of the other amino acids in B.2. The chromatogram takes 45–60 minutes to develop, so students can build the models in Part A while it runs. Set out the solvent components and the ninhydrin spray in the fume hood, and hair dryers near the hood.'));
+c.push(note('Instructor Notes:','**Alternate version of the Amino Acids extra lab, for courses without cellulose TLC plates.** Aspartic acid gives a very faint spot. Have students apply twice as many applications of aspartic acid as of the other amino acids in B.2. The chromatogram takes 45–60 minutes to develop, so students can build the models in Part A while it runs. Set out the solvent components and the ninhydrin spray in the fume hood, and hair dryers near the hood.'));
 c.push(h3('A. Amino Acid Models'));
 c.push(materials('Organic model kit or prepared models from the stockroom'));
 c.push(step('A.1','Build models of glycine and alanine, and draw their structures. Then convert the alanine model into a model of serine by replacing one H on the –CH_{3} group with –OH, and draw serine. Using Table 1, state whether each amino acid is hydrophobic or hydrophilic.'));

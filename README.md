@@ -4,49 +4,49 @@
 
 **Website:** https://itsdrdan.github.io/chem3b-lab-manual/
 
-An open educational resource (OER) laboratory manual with 15 experiments and two workshops (Types of Carbohydrates, Chirality Stations) for a one-semester introductory organic and biological chemistry course. It goes with the CHEM 3B textbook on LibreTexts, whose "In the Lab" boxes describe the related experiments.
+An open educational resource (OER) laboratory manual with 12 experiments, four workshops and four Extra Labs for a one-semester introductory organic and biological chemistry course. It goes with the CHEM 3B textbook on LibreTexts, whose "In the Lab" boxes describe the related experiments.
 
-> **Working draft.** This is the current working edition, still being refined. Experiment numbers and procedures may change before the final release.
+**Current edition:** Spring 2027.
 
 Licensed under [CC BY 4.0](LICENSE): you may share and adapt it, including commercially, as long as you give credit.
 
 ## Download
 
-**Full manual:** [PDF (293 pages)](pdf/CHEM3B_Lab_Manual_OER.pdf) · [Word](docx/CHEM3B_Lab_Manual_OER.docx)
+**Full manual:** [PDF (181 pages)](pdf/sp2027/CHEM3B_Lab_Manual_SP2027.pdf) · [Word](docx/sp2027/CHEM3B_Lab_Manual_SP2027.docx)
 
-| # | Experiment | PDF | Word | Pages |
+| # | Lab | PDF | Word | Pages |
 |---|---|---|---|---|
-| | Front matter and safety (To the Student, Laboratory Safety, Safety Agreement, Chemical Waste Disposal, Notebooks and Reports, Measurements and Uncertainty) | [PDF](pdf/experiments/00_FrontMatter_Safety.pdf) | in the full manual | i–x |
-| 1 | Functional Groups | [PDF](pdf/experiments/Exp01_FunctionalGroups.pdf) | [Word](docx/experiments/Exp01_FunctionalGroups.docx) | 1–13 |
-| 2 | Structures of Alkanes | [PDF](pdf/experiments/Exp02_StructuresOfAlkanes.pdf) | [Word](docx/experiments/Exp02_StructuresOfAlkanes.docx) | 15–30 |
-| 3 | Hydrocarbons | [PDF](pdf/experiments/Exp03_Hydrocarbons.pdf) | [Word](docx/experiments/Exp03_Hydrocarbons.docx) | 31–46 |
-| 4 | Alcohols and Phenols | [PDF](pdf/experiments/Exp04_AlcoholsPhenols.pdf) | [Word](docx/experiments/Exp04_AlcoholsPhenols.docx) | 47–62 |
-| 5 | Aldehydes and Ketones | [PDF](pdf/experiments/Exp05_AldehydesKetones.pdf) | [Word](docx/experiments/Exp05_AldehydesKetones.docx) | 63–79 |
-| 6 | Carboxylic Acids and Esters | [PDF](pdf/experiments/Exp06_CarboxylicAcidsEsters.pdf) | [Word](docx/experiments/Exp06_CarboxylicAcidsEsters.docx) | 81–93 |
-| 7 | Amines and Amides | [PDF](pdf/experiments/Exp07_AminesAmides.pdf) | [Word](docx/experiments/Exp07_AminesAmides.docx) | 95–109 |
-| 8 | Tests for Carbohydrates | [PDF](pdf/experiments/Exp08_TestsForCarbohydrates.pdf) | [Word](docx/experiments/Exp08_TestsForCarbohydrates.docx) | 111–125 |
-| 9 | Lipids | [PDF](pdf/experiments/Exp09_Lipids.pdf) | [Word](docx/experiments/Exp09_Lipids.docx) | 127–138 |
-| 10 | Aspirin and Analgesics | [PDF](pdf/experiments/Exp10_Aspirin.pdf) | [Word](docx/experiments/Exp10_Aspirin.docx) | 139–152 |
-| 11 | Amino Acids | [PDF](pdf/experiments/Exp11_AminoAcids.pdf) | [Word](docx/experiments/Exp11_AminoAcids.docx) | 153–166 |
-| 12 | Peptides and Proteins | [PDF](pdf/experiments/Exp12_PeptidesProteins.pdf) | [Word](docx/experiments/Exp12_PeptidesProteins.docx) | 167–180 |
-| 13 | Enzymes | [PDF](pdf/experiments/Exp13_Enzymes.pdf) | [Word](docx/experiments/Exp13_Enzymes.docx) | 181–194 |
-| 14 | Vitamins | [PDF](pdf/experiments/Exp14_Vitamins.pdf) | [Word](docx/experiments/Exp14_Vitamins.docx) | 195–209 |
-| 15 | Nucleic Acids and DNA Extraction | [PDF](pdf/experiments/Exp15_NucleicAcids.pdf) | [Word](docx/experiments/Exp15_NucleicAcids.docx) | 211–229 |
-| W | Workshop: Types of Carbohydrates (model building: monosaccharides, disaccharides, polysaccharides) | [PDF](pdf/experiments/Workshop_Carbohydrates.pdf) | [Word](docx/experiments/Workshop_Carbohydrates.docx) | 231–246 |
-| W | Workshop: Chirality Stations (directions and the 20-station answer sheet) | [PDF](pdf/experiments/Workshop_Chirality.pdf) | [Word](docx/experiments/Workshop_Chirality.docx) | 247–254 |
-| | Appendices A–F (equipment, functional groups, IUPAC naming, molecular shapes and electronegativity, biomolecules, periodic table and reference data) | [PDF](pdf/experiments/16_Appendices.pdf) | in the full manual | 255–277 |
+| | Front matter and lab safety | [PDF](pdf/sp2027/00_Front_Matter_and_Safety.pdf) | in the full manual | i–x |
+| 1 | Essential Lab Skills | [PDF](pdf/sp2027/Exp01_Essential_Lab_Skills.pdf) | [Word](docx/sp2027/Exp01_Essential_Lab_Skills.docx) | 13–22 |
+| 2 | Hydrocarbons | [PDF](pdf/sp2027/Exp02_Hydrocarbons.pdf) | [Word](docx/sp2027/Exp02_Hydrocarbons.docx) | 23–32 |
+| 3 | Alcohols | [PDF](pdf/sp2027/Exp03_Alcohols.pdf) | [Word](docx/sp2027/Exp03_Alcohols.docx) | 33–40 |
+| 4 | Amines and Amides | [PDF](pdf/sp2027/Exp04_Amines_and_Amides.pdf) | [Word](docx/sp2027/Exp04_Amines_and_Amides.docx) | 41–50 |
+| 5 | Aldehydes and Ketones | [PDF](pdf/sp2027/Exp05_Aldehydes_and_Ketones.pdf) | [Word](docx/sp2027/Exp05_Aldehydes_and_Ketones.docx) | 51–62 |
+| 6 | Carboxylic Acids and Esters | [PDF](pdf/sp2027/Exp06_Carboxylic_Acids_and_Esters.pdf) | [Word](docx/sp2027/Exp06_Carboxylic_Acids_and_Esters.docx) | 63–72 |
+| 7 | Tests for Carbohydrates | [PDF](pdf/sp2027/Exp07_Tests_for_Carbohydrates.pdf) | [Word](docx/sp2027/Exp07_Tests_for_Carbohydrates.docx) | 73–82 |
+| 8 | Lipids | [PDF](pdf/sp2027/Exp08_Lipids.pdf) | [Word](docx/sp2027/Exp08_Lipids.docx) | 83–90 |
+| 9 | Aspirin and Analgesics | [PDF](pdf/sp2027/Exp09_Aspirin_and_Analgesics.pdf) | [Word](docx/sp2027/Exp09_Aspirin_and_Analgesics.docx) | 91–100 |
+| 10 | Nucleic Acids and DNA Extraction | [PDF](pdf/sp2027/Exp10_Nucleic_Acids_and_DNA_Extraction.pdf) | [Word](docx/sp2027/Exp10_Nucleic_Acids_and_DNA_Extraction.docx) | 101–108 |
+| 11 | Peptides and Proteins | [PDF](pdf/sp2027/Exp11_Peptides_and_Proteins.pdf) | [Word](docx/sp2027/Exp11_Peptides_and_Proteins.docx) | 109–118 |
+| 12 | Vitamins | [PDF](pdf/sp2027/Exp12_Vitamins.pdf) | [Word](docx/sp2027/Exp12_Vitamins.docx) | 119–126 |
+| W | Workshop: Organic Molecules | [PDF](pdf/sp2027/Workshop_Organic_Molecules.pdf) | [Word](docx/sp2027/Workshop_Organic_Molecules.docx) | 1–12 |
+| W | Workshop: Types of Carbohydrates | [PDF](pdf/sp2027/Workshop_Types_of_Carbohydrates.pdf) | [Word](docx/sp2027/Workshop_Types_of_Carbohydrates.docx) | 127–138 |
+| W | Workshop: Chirality Stations | [PDF](pdf/sp2027/Workshop_Chirality_Stations.pdf) | [Word](docx/sp2027/Workshop_Chirality_Stations.docx) | 139–144 |
+| W | Workshop: Carbohydrate Stations | [PDF](pdf/sp2027/Workshop_Carbohydrate_Stations.pdf) | [Word](docx/sp2027/Workshop_Carbohydrate_Stations.docx) | 145–148 |
+| | Appendices A–F | [PDF](pdf/sp2027/Appendices.pdf) | [Word](docx/sp2027/Appendices.docx) | 149–167 |
+| + | Extra Lab: Functional Groups | [PDF](pdf/sp2027/Extra_Lab_Functional_Groups.pdf) | [Word](docx/sp2027/Extra_Lab_Functional_Groups.docx) | |
+| + | Extra Lab: Structures of Alkanes | [PDF](pdf/sp2027/Extra_Lab_Structures_of_Alkanes.pdf) | [Word](docx/sp2027/Extra_Lab_Structures_of_Alkanes.docx) | |
+| + | Extra Lab: Amino Acids | [PDF](pdf/sp2027/Extra_Lab_Amino_Acids.pdf) | [Word](docx/sp2027/Extra_Lab_Amino_Acids.docx) | |
+| + | Extra Lab: Enzymes | [PDF](pdf/sp2027/Extra_Lab_Enzymes.pdf) | [Word](docx/sp2027/Extra_Lab_Enzymes.docx) | |
+| + | Extra Lab: Amino Acids, paper chromatography version |  | [Word](docx/sp2027/Extra_Lab_Amino_Acids_Paper_Chromatography.docx) | |
 
-Page numbers are the manual's printed page numbers. Each experiment PDF and Word file keeps them (with the same running header), so a single lab matches the full manual. Every PDF has bookmarks for its sections.
+The [November 2026 edition](november-2026.html), with its 15 experiments in the old order, stays in `pdf/experiments/` and `docx/experiments/`. Do not move or delete those files: pages in the CHEM 3B textbook link to them.
 
-**Printing:** the full PDF is laid out to be printed double-sided (flip on the long edge) and bound: a 1.25-inch inside (binding) margin, a 0.75-inch outside margin, page numbers and running heads on the outside edge, and every lab, workshop and the appendices starting on a right-hand page (blank pages are added where needed). Print single labs double-sided too.
+Page numbers are the manual's printed page numbers. Each single-lab file keeps them (with the same running header), so it matches the full manual. The Extra Labs have their own page numbers.
 
-**Accessibility:** the Word files have real heading levels, alt text on every figure, document language, and repeating table headers. The PDFs have bookmarks and a document language but are not yet tagged for screen readers; for a screen reader, use the Word file.
+**Printing:** print double-sided (flip on the long edge). The inside margin leaves room for binding, and every lab starts on a right-hand page.
 
-Every experiment, and the Types of Carbohydrates workshop, has the same parts: Goals, Introduction, Hazards and Safety, Waste Instructions, Procedure, Pre-Lab Questions, Report Sheet, and Questions and Problems.
-
-## Alternate version
-
-- [Experiment 11, paper chromatography version](drafts/Exp11_AminoAcids_PaperChromatography_ALTERNATE.docx): the earlier Experiment 11 (Amino Acids), using chromatography paper instead of the cellulose TLC plates now in the manual. Kept for courses without TLC plates (source: `source/src/exp11_paper.js`).
+**Accessibility:** the Word files have real heading levels, alt text on every figure and a document language. The PDFs are tagged for screen readers, with headings and figure descriptions. The full PDF also has bookmarks.
 
 ## How to cite or adapt
 
@@ -60,7 +60,7 @@ If you adapt the manual, say what you changed. Every figure in the manual is ori
 
 ## Building from source
 
-The Spring 2027 edition, still in progress, has its own source and instructions in [`source/sp27/`](source/sp27/). The steps below build the current (November 2026) edition.
+The current (Spring 2027) edition has its own source and instructions in [`source/sp27/`](source/sp27/). The steps below build the earlier (November 2026) edition.
 
 The Word files are generated by code in [`source/`](source/) using [docx](https://www.npmjs.com/package/docx) for Node.js.
 

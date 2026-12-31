@@ -3,7 +3,7 @@ const F=process.argv[2]+'/'; const OUT=process.argv[3];
 const {Paragraph,AlignmentType}=D; const M=D; const R=s=>new M.MathRun(s);
 const mathP=(kids,o={})=>new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:120,after:o.after??200},keepNext:o.keepNext,children:[new M.Math({children:kids})]});
 const c=[];
-c.push(title('Additional Lab: Structures of Alkanes'));
+c.push(title('Extra Lab: Structures of Alkanes'));
 c.push(h3('Goals',{before:0}));
 ['Draw formulas for alkanes from their three-dimensional models.','Write the names of alkanes from their structural formulas.','Construct models of isomers of alkanes.','Write the structural formulas for cycloalkanes and haloalkanes.'].forEach(s=>c.push(bullet(s)));
 c.push(h2('Introduction'));

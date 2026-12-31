@@ -3,7 +3,7 @@ const F=process.argv[2]+'/'; const OUT=process.argv[3];
 const {AlignmentType}=D;
 const eqP=(s,o={})=>P(s,{align:AlignmentType.CENTER,before:80,after:o.after??160,keepNext:o.keepNext,run:o.size?{size:o.size}:{}});
 const c=[];
-c.push(title('Additional Lab (Draft): Urinalysis'));
+c.push(title('Extra Lab (Draft): Urinalysis'));
 c.push(h3('Goals',{before:0}));
 ['Read a multi-reagent urine test strip correctly, at the right times, and explain the chemistry of the glucose, ketone, protein, pH, specific gravity, blood, and urobilinogen pads.',
  'Confirm the strip results with tests you already know: Benedict’s test for glucose, a sulfosalicylic acid test for protein, a silver nitrate test for chloride, and a measurement of specific gravity.',
