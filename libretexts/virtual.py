@@ -88,7 +88,7 @@ def section(l):
     d, t, key, label, s, goals, alt = l; url = f"{HUB}labs/{d}/"
     hands = (f'<p><strong>Hands-on version:</strong> <a href="/@go/page/{ID[key]}">{t} ({label})</a> in this manual.</p>' if key else
              '<p><strong>Hands-on version:</strong> none in this manual. This lab is virtual only.</p>')
-    return (FIRST + f'<p>{s}</p>\n<figure style="margin:0 0 18px 0;text-align:center;page-break-inside:avoid;break-inside:avoid;"><img src="{IMG.get(d,"IMG:"+d)}" alt="{html.escape(alt)}" style="width:100%;max-width:560px;height:auto;border:1px solid #9fb3c8;border-radius:8px;"></figure>\n'
+    return (FIRST + f'<p>{s}</p>\n<figure style="max-width:560px;margin:0 auto 18px auto;text-align:center;page-break-inside:avoid;break-inside:avoid;"><img src="{IMG.get(d,"IMG:"+d)}" alt="{html.escape(alt)}" style="width:auto;max-width:100%;height:auto;border:1px solid #9fb3c8;border-radius:8px;"></figure>\n'
         + box("What You Will Practice", ul(goals))
         + box("Open the Virtual Lab", f'<p>{button(url, "Open the virtual lab")}</p>\n<p style="overflow-wrap:anywhere;">Web address: <a href="{url}" target="_blank" rel="noopener">{url}</a></p>\n{hands}\n'
               f'<p>Anyone can practice here. To use it as a make-up lab, <a href="/@go/page/{ID.get("virtual_how","HOW")}">ask your instructor for a make-up link</a>.</p>', "#eef7ee", "#2e7d32", "#1e5b2e"))
