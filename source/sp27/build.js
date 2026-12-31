@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), L = require('./lib.js'), {D, W
 const {unzipSync, zipSync, strFromU8, strToU8} = require('fflate');
 const TOC = require('./toc.json'), PARTS = require('./parts.json'), only = process.argv[2];
 const T = o => new D.TextRun({font: TNR, ...o}), read = f => require('./src/' + f + '.js');
-const page = {size: {width: 12240, height: 15840}, margin: {top: 1440, right: 1080, bottom: 1440, left: 1800, header: 708, footer: 708}};   // bound on the inside edge
+const page = {size: {width: 12240, height: 15840}, margin: {top: 1160, right: 1080, bottom: 1000, left: 1800, header: 708, footer: 708}};   // bound on the inside edge
 const hdr = (t, even) => new D.Header({children: [new D.Paragraph({alignment: even ? 'left' : 'right', border: {bottom: {style: 'single', size: 4, color: '8EA9DB', space: 4}}, spacing: {after: 120}, children: [T({text: t, size: 18, italics: true, color: '595959'})]})]});
 const name = {text: 'CHEM 3B Laboratory Manual', size: 18, color: '595959'}, num = t => T({children: [t, D.PageNumber.CURRENT].filter(Boolean), size: 22});
 const ftr = even => new D.Footer({children: [new D.Paragraph({tabStops: [{type: 'right', position: W}], children: even ? [num(), T({...name, text: '\t' + name.text})] : [T(name), num('\t')]})]});

@@ -1,6 +1,6 @@
 # Spring 2027 edition: repo and LibreTexts plan
 
-Started 2026-12-28. Source of the new edition: Alexandra Aloia's Spring 2027 student manual, version v222 (Word). This file holds no answer keys or unknowns.
+Started 2026-12-28. Source of the new edition: Alexandra Aloia's Spring 2027 student manual, version v222 (Word), replaced on 2026-12-30 by her FINAL version. This file holds no answer keys or unknowns.
 
 ## Rules
 
@@ -49,7 +49,7 @@ Source: `source/sp27/additional/`. Every mention of an experiment number now fol
 
 1. Done: got the editable Word file for the student edition.
 2. Done: every lab, workshop, appendix, and front matter section is in `source/sp27/`, with its figures and alt text. The rebuilt Word file matches v222 (`tools/same_docx.py`: 0 differences; 45,553 words, 195 tables, 216 figures, 9 equations). None of the open fixes are in yet.
-3. Settled: v222 stays as written unless a newer version arrives. Bench trials and safety office questions are still open.
+3. Done 2026-12-30: her FINAL version is in `source/sp27/` (0 differences; 45,748 words, 197 tables) and in the LibreTexts pages. It stays as written unless a newer version arrives. Bench trials and safety office questions are still open.
 4. Rebuild Word and PDF. Compare the text with the approved student PDF, word for word.
 5. Done: `node libretexts/build.js sp27` writes the pages of this edition to `libretexts/sp27/` (109 pages: 12 experiments, 4 workshops, front matter, appendices, and the 4 complete additional labs; drafts and the paper chromatography version stay off LibreTexts). `libretexts/check_sp27.py` finds the same text, figures, tables, and equations as v222. One wording change online: "see page v" became "see Laboratory Safety." The figures load only after this branch is on the website.
 6. Update the private LibreTexts draft, then check pages on a phone and check the full PDF.

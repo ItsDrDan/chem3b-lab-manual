@@ -1,4 +1,4 @@
-const {P, bullet, caption, center, fig, h2, h3, pic, table, tcaption, title} = require('../lib.js');
+const {P, bullet, caption, center, fig, gap, h2, h3, pic, table, tcaption, title} = require('../lib.js');
 module.exports = [
 title('Appendix A: Common Laboratory Equipment', {size: 41}),
 P('Table A.1 describes what each item of glassware and equipment in this manual is used for, and Figures A.1 and A.2 show what they look like. If you are not sure which item to use, ask your instructor before you start.'),
@@ -31,9 +31,9 @@ table([2700, 6660], [
   ['Ring stand with iron ring', 'Holding a funnel or wire mesh at a fixed height. With a buret clamp, it holds a buret.'],
   ['Wire mesh', 'Supporting hot glassware so that it does not touch the bench or crack.'],
   ['Beaker tongs', 'Lifting hot beakers. The wide, curved jaws grip the outside of the beaker.']], {keep: false, hc: {valign: 'center', margins: [50, 50, 90, 90], size: 20, align: 'center'}, bc: {valign: 'center', margins: [50, 50, 90, 90], size: 20}, fc: {bold: true}}),
-fig('figapp_a1.png', 624, 687),
+fig('figapp_a1.png', 624, 687, {before: 0, pageBreak: true}),
 caption('**Figure A.1:** Glassware for holding, measuring, and transferring liquids.'),
-fig('figapp_a2.png', 624, 687),
+fig('figapp_a2.png', 624, 687, {before: 0, pageBreak: true}),
 caption('**Figure A.2:** Equipment for stirring, heating, holding, and supporting.'),
 title('Appendix B: Organic Functional Groups', {after: 240, pageBreak: true}),
 P('A **functional group** is an atom or group of atoms that gives an organic compound its typical properties and reactions. In the general structures in Table B.1, R stands for a carbon-containing group (an alkyl group or a benzene ring); R and R′ may be the same group or different groups, and X stands for a halogen atom (F, Cl, Br, or I). Each example is named with its IUPAC name, followed by its common name in parentheses.'),
@@ -49,7 +49,10 @@ table([1450, 1750, 1800, 2700, 1660], [
   ['Phenol', {t: pic('gen_phenol.png', 35, 67), after: 40, align: 'center', before: 40}, {t: pic('fg2_rg_phe.png', 72, 49), after: 40, align: 'center', before: 40}, 'phenol', '*phenol* as parent'],
   ['Thiol', {t: pic('gen_thiol.png', 39, 16), after: 40, align: 'center', before: 40}, 'CH₃CH₂SH', 'ethanethiol (ethyl mercaptan)', 'suffix *-thiol*; prefix *sulfanyl-*'],
   [{t: '**Sulfide** (thioether)', bold: false}, {t: pic('gen_sulfide.png', 40, 16), after: 40, align: 'center', before: 40}, 'CH₃–S–CH₃', '(methylsulfanyl)methane (dimethyl sulfide)', 'common name: alkyl alkyl *sulfide*'],
-  ['Disulfide', {t: pic('gen_disulfide.png', 56, 16), after: 40, align: 'center', before: 40}, 'CH₃–S–S–CH₃', '(methyldisulfanyl)methane (dimethyl disulfide)', 'common name: alkyl alkyl *disulfide*'],
+  ['Disulfide', {t: pic('gen_disulfide.png', 56, 16), after: 40, align: 'center', before: 40}, 'CH₃–S–S–CH₃', '(methyldisulfanyl)methane (dimethyl disulfide)', 'common name: alkyl alkyl *disulfide*']], {keep: false, hc: {valign: 'center', margins: [70, 70, 90, 90], size: 20, align: 'center'}, bc: {valign: 'center', margins: [70, 70, 90, 90], size: 20}, fc: {bold: true}}),
+gap({keepNext: true, after: 0, line: 20, rule: 'exact', mark: 2, pageBreak: true}),
+table([1450, 1750, 1800, 2700, 1660], [
+  ['Class', 'General structure', 'Example', 'IUPAC name (common name)', 'Naming'],
   ['Ether', {t: pic('gen_ether.png', 128, 68), after: 40, align: 'center', before: 40}, 'CH₃–O–CH₂CH₃', 'methoxyethane (ethyl methyl ether)', 'prefix *alkoxy-* on the larger alkane'],
   ['Aldehyde', {t: pic('gen_aldehyde.png', 39, 35), after: 40, align: 'center', before: 40}, 'CH₃CHO', 'ethanal (acetaldehyde)', 'suffix *-al*'],
   ['Ketone', {t: pic('gen_ketone.png', 40, 35), after: 40, align: 'center', before: 40}, 'CH₃COCH₃', 'propanone (acetone)', 'suffix *-one*; prefix *oxo-*'],
@@ -104,7 +107,7 @@ bullet('*Mercapto-* is an older prefix for –SH. Table C.3 lists the prefixes f
 bullet('**Nitriles** (–C≡N) rank between amides and aldehydes (suffix *-nitrile*, prefix *cyano-*).'),
 bullet('**Nitro groups** (–NO₂) are not ranked. They are named only with the prefix *nitro-*.'),
 bullet('Acid anhydrides rank just below carboxylic acids, and acid halides rank just below esters.'),
-h2('C.3 Alkyl Substituent Groups', {size: 28, color: '000000', after: 80, before: 180}),
+h2('C.3 Alkyl Substituent Groups', {size: 28, color: '000000', after: 80, before: 0, pageBreak: true}),
 P('An alkyl group is an alkane with one hydrogen removed; its name ends in *-yl*. Table C.3 lists the common alkyl groups. The last column shows the letter used to place each group in alphabetical order (see Step 6 in Section C.4).', {keepNext: true}),
 tcaption('**Table C.3: Common Substituent Groups**'),
 table([2100, 2800, 2800, 1660], [
@@ -126,7 +129,7 @@ P('**Step 2. Choose the parent chain or ring.** The parent must contain the prio
 P('Under the current IUPAC rules, chain length is decided before double and triple bonds are considered, and a ring is chosen over a chain. Many introductory textbooks instead choose the longest chain that contains the C=C or C≡C bond, and choose a ring or chain by which has more carbons. For the molecules in this course, both approaches almost always give the same parent.', {size: 22, after: 100, left: 540, before: null, keepLines: false}),
 P('**Step 3. Number the parent.** Number from the end that gives the lowest locants to, in this order: (a) the priority group (suffix); (b) the double and triple bonds; (c) all the prefixes together, compared at the first point of difference; and (d) if there is still a tie, the prefix that comes first in alphabetical order. On a ring, the carbon that holds the priority group is C1.', {after: 100, left: 540, hanging: 540, before: null, keepLines: false}),
 P('**Step 4. Name and number the prefixes.** Give every substituent a locant. For identical groups, use the multiplying prefixes *di-*, *tri-*, or *tetra-*, with one locant for each group (2,2-dimethyl). A double or triple bond gets the locant of its lower-numbered carbon.', {after: 100, left: 540, hanging: 540, before: null, keepLines: false}),
-P('**Step 5. Add *cis* or *trans*, or D or L, if needed.** Use *cis* or *trans* for double bonds and rings, and D or L for sugars and amino acids. These go at the front of the name: *trans*-2-pentene, D-glucose.', {after: 100, left: 540, hanging: 540, before: null, keepLines: false}),
+P('**Step 5. Add *cis* or *trans*, or D or L, if needed.** Use *cis* or *trans* for double bonds and rings, and D or L for sugars and amino acids. These go at the front of the name: *trans*-2-pentene, D-glucose.', {after: 100, left: 540, hanging: 540, pageBreak: true, before: null, keepLines: false}),
 P('**Step 6. Put the name together** in the order shown in Figure C.1: prefixes in alphabetical order, parent, bond ending, and suffix. Put *cis*, *trans*, D, or L first.', {after: 100, left: 540, hanging: 540, before: null, keepLines: false}),
 bullet('**Alphabetical order uses the substituent name only.** Ignore the multiplying prefixes *di-, tri-, tetra-* (dimethyl is alphabetized under m). Also ignore the italic, hyphenated prefixes *sec-* and *tert-* (*tert*-butyl is alphabetized under b). The prefixes *iso-*, *neo-*, and *cyclo-* are part of the name and do count (isopropyl under i, cyclohexyl under c).'),
 bullet('Separate numbers from numbers with commas and numbers from letters with hyphens: 2,3-dimethylbutane. The name is written as one word except for acids (ethanoic acid) and esters (methyl ethanoate).'),
@@ -141,7 +144,10 @@ table([2300, 2700, 4360], [
   [[pic('ex2.png', 79, 45), {p: '2', after: 0, before: null, bold: true, size: 20}], '4-chloro-2-pentanone', 'The ketone is the priority group (*-one*). Numbering from the end nearer the C=O gives it locant 2 rather than 4; chlorine is a prefix.'],
   [[pic('ex3.png', 62, 67), {p: '3', after: 0, before: null, bold: true, size: 20}], '3-ethyl-2,2-dimethylpentane', 'Numbering from the left gives the locant set {2,2,3}, which is lower than {3,4,4}. Ethyl comes before methyl in alphabetical order; *di-* is ignored.'],
   [[pic('ex4.png', 56, 74), {p: '4', after: 0, before: null, bold: true, size: 20}], '*trans*-4-methyl-2-pentene', 'The C=C gets the lowest locant (2). The carbon groups are on opposite sides of the C=C, so the alkene is *trans*.'],
-  [[pic('ex5.png', 89, 44), {p: '5', after: 0, before: null, bold: true, size: 20}], '4-hydroxy-2-butanone', 'The ketone outranks the alcohol (Table C.2), so the ketone is the suffix and the –OH becomes the prefix *hydroxy-*.'],
+  [[pic('ex5.png', 89, 44), {p: '5', after: 0, before: null, bold: true, size: 20}], '4-hydroxy-2-butanone', 'The ketone outranks the alcohol (Table C.2), so the ketone is the suffix and the –OH becomes the prefix *hydroxy-*.']], {keep: false, hc: {valign: 'center', margins: [50, 50, 90, 90], size: 20, align: 'center'}, bc: {valign: 'center', margins: [50, 50, 90, 90], size: 20}, fc: {size: null, after: 20, align: 'center', before: 40}}),
+gap({keepNext: true, after: 0, line: 20, rule: 'exact', mark: 2, pageBreak: true}),
+table([2300, 2700, 4360], [
+  ['Structure', 'IUPAC name', 'How the name was found'],
   [[pic('ex6.png', 108, 45), {p: '6', after: 0, before: null, bold: true, size: 20}], '3-aminopropanoic acid', 'The carboxylic acid outranks the amine. The COOH carbon is always C1, and –NH₂ becomes the prefix *amino-*.'],
   [[pic('ex7.png', 112, 62), {p: '7', after: 0, before: null, bold: true, size: 20}], '1-*tert*-butyl-3-ethylbenzene', '*tert*- is ignored, so *tert*-butyl is alphabetized under b, before ethyl. The locants are 1,3 either way, so the group cited first gets locant 1.'],
   [[pic('ex8.png', 93, 64), {p: '8', after: 0, before: null, bold: true, size: 20}], '1-isopropyl-4-methylbenzene (*p*-cymene)', '*iso-* counts, so isopropyl (i) comes before methyl (m). With the systematic substituent name the order changes: 1-methyl-4-(1-methylethyl)benzene.'],
@@ -172,7 +178,7 @@ table([1100, 700, 1800, 1100, 2300, 2360], [
   ['4', '1', 'tetrahedral → **trigonal pyramidal**', 'about 107°', 'N of ammonia and amines (sp^{3})', [{p: pic('figapp_v_pyr.png', 112, 69), after: 20, align: 'center', before: 40}, {p: 'ammonia, NH₃', align: 'center'}]],
   ['4', '2', 'tetrahedral → **bent**', 'about 104.5°', 'O of water, alcohols, and ethers (sp^{3})', [{p: pic('figapp_v_bent4.png', 112, 69), after: 20, align: 'center', before: 40}, {p: 'water, H₂O', align: 'center'}]]], {keep: false, hc: {valign: 'center', margins: [20, 20, 90, 90], size: 20, align: 'center'}, bc: {valign: 'center', margins: [20, 20, 90, 90], size: 20}}),
 P('Lone pairs push the bonded atoms slightly closer together, so these angles are approximate.', {size: 20, after: 120}),
-h2('D.2 Electronegativity', {size: 28, color: '000000', after: 80, before: 180}),
+h2('D.2 Electronegativity', {size: 28, color: '000000', after: 80, before: 0, pageBreak: true}),
 P('**Electronegativity** is the ability of an atom in a bond to attract the shared electrons. Table D.2 gives Pauling electronegativity values for the main-group elements. Values increase from left to right across a period and from bottom to top in a group; fluorine is the most electronegative element.', {keepNext: true}),
 tcaption('**Table D.2: Pauling Electronegativity Values of the Main-Group Elements**'),
 table([936, 1053, 1053, 1053, 1053, 1053, 1053, 1053, 1053], [
@@ -196,7 +202,7 @@ h2('E.1 Monosaccharides', {size: 28, color: '000000', after: 80, before: 120}),
 P('Figures E.1 and E.2 show the D-monosaccharides with three to six carbons as **Fischer projections**. In a Fischer projection, each cross is a carbon. The carbon chain is vertical with C1 at the top, so the carbonyl carbon is as near the top as possible; horizontal bonds point toward you and vertical bonds point away from you. In a **D** sugar, the –OH group on the chirality center (chiral carbon) farthest from the carbonyl group (the bottom one) is on the right; in its mirror image, the **L** sugar, every –OH is on the opposite side. Aldoses (Figure E.1) have an aldehyde group at C1, and ketoses (Figure E.2) have a ketone group at C2. The sugars in **bold** are the ones you will meet most often. In water, sugars with five or six carbons exist mainly as rings (Workshop: Types of Carbohydrates).', {keepNext: true}),
 fig('figapp_e1.png', 580, 565),
 caption('**Figure E.1:** The D-aldoses with three to six carbons.'),
-fig('figapp_e2.png', 624, 271),
+fig('figapp_e2.png', 624, 271, {before: 0, pageBreak: true}),
 caption('**Figure E.2:** Dihydroxyacetone and the D-ketoses with four to six carbons. Dihydroxyacetone has no chirality center (chiral carbon), so it is neither D nor L.'),
 h2('E.2 The 20 Common Amino Acids', {size: 28, color: '000000', after: 80, before: 180}),
 P('Table E.1 shows the 20 amino acids found in proteins, grouped by the type of side chain (R group). Each is drawn as it exists at physiological pH (about 7.4): the amino group is protonated (–NH₃^{+}) and the carboxyl group is ionized (–COO^{−}). The side chains of aspartate and glutamate are negatively charged, and those of lysine and arginine are positively charged; the histidine side chain is mostly neutral at pH 7.4. All the amino acids except glycine are chiral, and those in proteins are the **L** form, shown here with a wedge.', {keepNext: true}),
@@ -205,7 +211,7 @@ h3('Nonpolar (hydrophobic) side chains', {font: 'TNR', size: 24, after: 100, bef
 table([1872, 1872, 1872, 1872, 1872], [
   [['Glycine', 'Gly, G'], ['Alanine', 'Ala, A'], ['Valine', 'Val, V'], ['Leucine', 'Leu, L'], ['Isoleucine', 'Ile, I']],
   [pic('aa_Gly.png', 83, 44), pic('aa_Ala.png', 83, 66), pic('aa_Val.png', 83, 79), pic('aa_Leu.png', 83, 105), pic('aa_Ile.png', 83, 105)]], {hc: {valign: 'center', margins: [50, 50, 90, 90], size: 20, align: 'center'}, bc: {valign: 'bottom', margins: [50, 50, 90, 90], after: 40, align: 'center', before: 40}}),
-h3('Nonpolar (hydrophobic) side chains, continued', {font: 'TNR', size: 24, after: 100, before: 160}),
+h3('Nonpolar (hydrophobic) side chains, continued', {font: 'TNR', size: 24, after: 100, before: 0, pageBreak: true}),
 table([1872, 1872, 1872, 1872, 1872], [
   [['Proline', 'Pro, P'], ['Phenylalanine', 'Phe, F'], ['Tryptophan', 'Trp, W'], ['Methionine', 'Met, M'], ['Cysteine', 'Cys, C']],
   [pic('aa_Pro.png', 87, 72), pic('aa_Phe.png', 102, 117), pic('aa_Trp.png', 110, 152), pic('aa_Met.png', 83, 117), pic('aa_Cys.png', 83, 83)]], {hc: {valign: 'center', margins: [50, 50, 90, 90], size: 20, align: 'center'}, bc: {valign: 'bottom', margins: [50, 50, 90, 90], after: 40, align: 'center', before: 40}}),
@@ -218,7 +224,7 @@ table([1872, 1872, 1872, 1872, 1872], [
   [['Aspartate (aspartic acid)', 'Asp, D'], ['Glutamate (glutamic acid)', 'Glu, E'], ['Lysine', 'Lys, K'], ['Arginine', 'Arg, R'], ['Histidine', 'His, H']],
   [pic('aa_Asp.png', 83, 108), pic('aa_Glu.png', 86, 120), pic('aa_Lys.png', 95, 146), pic('aa_Arg.png', 112, 152), pic('aa_His.png', 110, 109)]], {hc: {valign: 'center', margins: [50, 50, 90, 90], size: 20, align: 'center'}, bc: {valign: 'bottom', margins: [50, 50, 90, 90], after: 40, align: 'center', before: 40}}),
 P('In this course, cysteine (–SH) is nonpolar. Some textbooks place glycine, cysteine, tyrosine, or tryptophan in a different class. The essential amino acids for adults (which must come from the diet) are His, Ile, Leu, Lys, Met, Phe, Thr, Trp, and Val.', {size: 20, after: 120}),
-h2('E.3 Common Fatty Acids', {size: 28, color: '000000', after: 80, before: 180}),
+h2('E.3 Common Fatty Acids', {size: 28, color: '000000', after: 80, before: 0, pageBreak: true}),
 P('Fatty acids are long-chain carboxylic acids, usually with an even number of carbons. Table E.2 gives each fatty acid’s number of carbons and C=C double bonds (for example, 18:1 means 18 carbons and one double bond), the positions of its double bonds counted from the carboxyl carbon (C1), and its omega (ω) family, which gives the position of the first double bond counted from the CH₃ end. The double bonds in natural fatty acids are *cis*, which bends the chain. The melting points match Table 2 in Experiment #8, which lists stearic, oleic, and linoleic acid.', {keepNext: true}),
 tcaption('**Table E.2: Structures of Some Common Fatty Acids**'),
 table([2560, 6800], [
@@ -246,7 +252,7 @@ table([1560, 1560, 1560, 1560, 1560, 1560], [
   ['hecto-', 'h', '10^{2}', 'nano-', 'n', '10^{−9}'],
   ['deka-', 'da', '10^{1}', 'pico-', 'p', '10^{−12}']], {hc: {valign: 'center', margins: [50, 50, 90, 90], size: 20, align: 'center'}, bc: {valign: 'center', margins: [50, 50, 90, 90], size: 20}}),
 P('Examples: 1 km = 10^{3} m = 1000 m; 1 mL = 10^{−3} L; 1 μg = 10^{−6} g; 1 dL = 0.1 L (blood test results are often given per dL).', {size: 20, after: 120}),
-h2('F.2 Constants and Conversion Factors', {size: 28, color: '000000', after: 80, before: 180}),
+h2('F.2 Constants and Conversion Factors', {size: 28, color: '000000', after: 80, before: 0, pageBreak: true}),
 tcaption('**Table F.2: Constants and Conversion Factors**'),
 table([2900, 6460], [
   ['Quantity', 'Value'],
@@ -273,7 +279,7 @@ bullet('**Multiplying or dividing:** round the answer to the fewest *significant
 P('**Dimensional analysis example.** How many seconds are in 76 years? Write the given quantity, then multiply by conversion factors arranged so that each unwanted unit cancels:', {keepNext: true, before: 120}),
 center('76 yr × (365 d / 1 yr) × (24 h / 1 d) × (60 min / 1 h) × (60 s / 1 min) = 2,396,736,000 s = 2.4 × 10^{9} s', {size: 21, after: 160}),
 P('The answer has 2 significant figures because 76 yr is the only measured value; the conversion factors are exact.'),
-h2('F.4 Common Equations', {size: 28, color: '000000', after: 80, before: 180}),
+h2('F.4 Common Equations', {size: 28, color: '000000', after: 80, before: 0, pageBreak: true}),
 tcaption('**Table F.3: Common Equations from General Chemistry**'),
 table([3000, 6360], [
   ['Quantity', 'Equation'],

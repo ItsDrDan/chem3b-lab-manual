@@ -5,7 +5,7 @@ import sys, json, re, pathlib, collections
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from read_docx import Doc
 ROOT = pathlib.Path(__file__).resolve().parent.parent; KINDS = json.load(open(ROOT/'kinds.json'))
-FONT = {'Hadassah Friedlaender': 'HF', 'Times New Roman': 'TNR'}
+FONT = {'Arial': 'HF', 'Times New Roman': 'TNR'}
 def js(x):
     if isinstance(x, Raw): return x.s
     if isinstance(x, str): return "'" + x.replace('\\', '\\\\').replace("'", "\\'").replace('\n', '\\n').replace('\t', '\\t') + "'"

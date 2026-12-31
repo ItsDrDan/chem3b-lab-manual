@@ -1,6 +1,6 @@
 # Spring 2027 edition: source
 
-The student manual in its new order. It started as an exact copy of Alexandra Aloia's Word version v222. Student edition only: never add keys, unknown codes, or prep notes here.
+The student manual in its new order. It started as an exact copy of Alexandra Aloia's Word version v222, and now matches her FINAL version (December 30, 2026). Student edition only: never add keys, unknown codes, or prep notes here.
 
 | Where | What |
 |---|---|

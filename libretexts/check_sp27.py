@@ -13,8 +13,13 @@ def say(*x):
     global bad; bad += 1; print('PROBLEM', *x)
 def mtext(m): return ''.join(x if isinstance(x, str) else ''.join(mtext(p) for v in x.values() for p in v) for x in m)
 def word(blocks, n):
-    out = []
+    out = []; last = None
     for b in blocks:
+        if 'rows' in b:   # a table split for the printed page (heading row repeated) is one table online
+            h = [word(c['body'], [[], 0, 0]) for c in b['rows'][0]['cells']] if b['rows'][0]['head'] else None
+            if h and h == last: b = dict(b, rows=b['rows'][1:]); n[1] -= 1
+            last = h
+        elif any('img' in r or 'math' in r or r.get('t', '').strip() for r in b['runs']): last = None
         if 'rows' in b: n[1] += 1; out += [word(c['body'], n) for r in b['rows'] for c in r['cells']]; continue
         t = ''
         for r in b['runs']:
@@ -52,7 +57,7 @@ for p in parts: same(p['file'], secs[p['header']], [x['file'] for x in B['back']
 # The About page is edited for the web on purpose (web.js, ABOUT): every other sentence must still match.
 def sentences(t): return [flat(x) for x in re.split(r'(?<=\.)\s+(?=[A-Z“])', t) if x.strip()]
 wa = [x for x in sentences('\n'.join(word([b], [[], 0, 0]) for b in secs[2])) if x not in flat(web(['front_about.html'], [[], 0, 0]))]
-if len(wa) != 3: say('about: sentences not on the page (3 expected: draft line, what changed, QR code)', wa)
+if len(wa) != 6: say('about: sentences not on the page (6 expected: two with the title, one after the license link, edition line, what changed, QR code)', wa)
 for c in B['additional']:   # compared with the Word files from: node source/sp27/build.js additional
     same(c['src'], Doc(S/'out'/('additional_' + c['src'] + '.docx')).sections()[-1][1], ch.get(c['src']) or [p['file'] for p in c['pages']])
 print('%d characters, %d figures, %d tables, %d equations compared' % tuple(tot))

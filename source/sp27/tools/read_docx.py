@@ -66,6 +66,7 @@ class Doc:
             elif n == 'numPr': o['level'] = int(val(k.find(W + 'ilvl')))
             elif n == 'tabs': o['tabs'] = [{ln_attr(x): v for x, v in t.attrib.items()} for t in k]
             elif n == 'pBdr': o['border'] = {ln(b): {ln_attr(x): v for x, v in b.attrib.items()} for b in k}
+            elif n == 'rPr' and {ln(y) for y in k} <= {'sz', 'szCs'}: o['mark'] = int(k[0].get(W + 'val'))   # size of an empty line
             elif n != 'sectPr': self.unknown.add('pPr ' + n)
         return o
     def table(self, t):

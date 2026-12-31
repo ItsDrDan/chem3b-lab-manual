@@ -71,7 +71,7 @@ function style(h, file, ctx) {
 
 // About page for the online book: no draft line, and the extra labs are part of it.
 const ABOUT = [
-  [/Spring 2027 working draft, December 2026\. Adapted from the 2026 Edition \(version 1\.0, November 2026\): the experiments were reordered and renumbered to follow the Spring 2027 class schedule, the Amino Acids and Enzymes experiments were left out, Essential Lab Skills was added,/,
+  [/Spring 2027 Edition, December 2026\. Adapted from the 2026 Edition \(version 1\.0, November 2026\): the experiments were reordered and renumbered to follow the Spring 2027 class schedule, the Amino Acids and Enzymes experiments were left out, Essential Lab Skills was added,/,
     'Adapted from the 2026 Edition (version 1.0): the experiments were reordered and renumbered to follow the class schedule, Essential Lab Skills was added,'],
   [/<p><img [^>]*qr_manual\.png[^>]*>/, '<p>'], [/ Scan the code to open the manual’s(&nbsp;| )website\./, ''],
   [/<p><strong>License\./, '<p><strong>Extra labs.</strong> The chapters marked “Extra Lab” are complete experiments that are not on the regular class schedule. They follow the same format, so an instructor can add one or trade it for another&nbsp;lab.</p>\n<p><strong>Print version.</strong> A black-and-white version for printing is available as a separate download: <a href="/@api/deki/files/516591/CHEM_3B_Lab_Manual_Print_Version.docx">CHEM 3B Lab Manual, print version (Word, 8&nbsp;MB)</a>. It does not include the extra&nbsp;labs.</p>\n<p><strong>License.'],
@@ -83,11 +83,14 @@ const RENAME = [
   ['https://creativecommons.org/licenses/by/4.0/</a></p>', 'https://creativecommons.org/licenses/by/4.0/</a> The Instructor Edition is a separate document and is not covered by this&nbsp;license.</p>'],
 ];
 function about(h) { for (const [a, b] of ABOUT.concat(RENAME)) { if (!(a.test ? a.test(h) : h.includes(a))) throw new Error('About page changed: ' + a); h = h.replace(a, b); } return h; }
+// A table that the Word file splits for the printed page (same heading row again, no caption) stays one table online.
+const joinTables = h => { const X = '(?:(?!</table>|</thead>)[\\s\\S])*', RE = new RegExp(`(<table[^>]*>(?:<caption>${X}?</caption>)?<colgroup>${X}?</colgroup>)(<thead>${X}</thead>)((?:(?!</table>)[\\s\\S])*)</tbody></table></div>\\s*<div style="overflow-x:auto[^>]*><table[^>]*><colgroup>${X}?</colgroup>\\2<tbody>`);
+  while (RE.test(h)) h = h.replace(RE, '$1$2$3'); return h; };
 const title = t => t.replace(/^Workshop: (.*)/, '$1 (Workshop)').replace(/^Additional Lab: (.*)/, '$1 (Extra Lab)').replace(/^(Appendix [A-F]): /, '$1. ');
 
 function finish(home, book) { const dir = path.join(home, 'pages'), ids = JSON.parse(fs.readFileSync(path.join(home, 'page_ids.json'))), chap = {}, has = {}, H = {};
   for (const c of book.chapters.concat(book.additional)) c.pages.forEach(p => { chap[p.file] = c; });
-  for (const f of fs.readdirSync(dir)) { let h = fs.readFileSync(path.join(dir, f), 'utf8'); if (f === 'front_about.html') h = about(h); H[f] = anchors(style(h, f)); has[f] = new Set([...H[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1])); }
+  for (const f of fs.readdirSync(dir)) { let h = fs.readFileSync(path.join(dir, f), 'utf8'); if (f === 'front_about.html') h = about(h); H[f] = anchors(joinTables(style(h, f))); has[f] = new Set([...H[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1])); }
   const ctx = {ids, chap, has, book, miss: []};
   for (const f in H) fs.writeFileSync(path.join(dir, f), links(H[f], f, ctx));
   return ctx.miss; }

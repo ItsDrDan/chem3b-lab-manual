@@ -23,7 +23,7 @@ bullet('**Health sciences:** One enantiomer of ibuprofen relieves pain much bett
 bullet('**Dental hygiene:** The two enantiomers of carvone taste different: spearmint and caraway.'),
 bullet('**Engineering:** Special catalysts make only the enantiomer a medicine needs.'),
 bullet('**Everyday life:** A left glove does not fit your right hand.'),
-h2('Procedure', {before: 240}),
+h2('Procedure', {before: 0, pageBreak: true}),
 h3('Directions'),
 materials('Snatoms kit (for stations where you build models), pencil, Answer Sheet'),
 step('1.', 'Work with a partner. Your instructor tells you which station to start at.'),
@@ -47,6 +47,7 @@ table([9360], [
   ['Station 2']], {head: 0, h: 3300, fc: {bold: true}}),
 table([9360], [
   ['Station 3']], {head: 0, h: 3300, fc: {bold: true}}),
+gap({keepNext: true, after: 0, line: 20, rule: 'exact', mark: 2, pageBreak: true}),
 table([9360], [
   ['Station 4']], {head: 0, h: 3300, fc: {bold: true}}),
 table([9360], [
@@ -55,6 +56,7 @@ table([9360], [
   ['Station 6']], {head: 0, h: 3180, fc: {bold: true}}),
 table([9360], [
   ['Station 7']], {head: 0, h: 3180, fc: {bold: true}}),
+gap({keepNext: true, after: 0, line: 20, rule: 'exact', mark: 2, pageBreak: true}),
 table([9360], [
   ['Station 8']], {head: 0, h: 3180, fc: {bold: true}}),
 table([9360], [

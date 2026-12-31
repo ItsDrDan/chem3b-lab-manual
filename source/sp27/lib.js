@@ -3,7 +3,7 @@
    Every block takes an optional last argument that changes its layout defaults (kinds.json), e.g. {pageBreak:true}. */
 const fs = require('fs'), path = require('path'), D = require('docx');
 const K = require('./kinds.json'), ALT = require('./alt.json'), FIG = path.join(__dirname, 'fig');
-const FONT = {HF: 'Hadassah Friedlaender', TNR: 'Times New Roman'}, W = 9360;
+const FONT = {HF: 'Arial', TNR: 'Times New Roman'}, W = 9360;
 const HEAD = {Heading1: 'HEADING_1', Heading2: 'HEADING_2', Heading3: 'HEADING_3', Heading4: 'HEADING_4'};
 
 function runs(s, o = {}) {
@@ -26,7 +26,7 @@ function para(c, o) {
   const sp = {}; for (const k of ['before', 'after', 'line']) if (o[k] !== undefined && o[k] !== null) sp[k] = o[k]; if (o.rule) sp.lineRule = o.rule;
   const side = b => ({style: b.val, color: b.color, size: +b.sz, space: +b.space});
   return new D.Paragraph({children: content(c, o), spacing: Object.keys(sp).length ? sp : undefined, alignment: o.align, keepNext: o.keepNext || undefined, keepLines: o.keepLines || undefined, pageBreakBefore: o.pageBreak || undefined,
-    heading: HEAD[o.style] && D.HeadingLevel[HEAD[o.style]], numbering: o.level != null ? {reference: 'bul', level: o.level} : undefined,
+    run: o.mark ? {size: o.mark} : undefined, heading: HEAD[o.style] && D.HeadingLevel[HEAD[o.style]], numbering: o.level != null ? {reference: 'bul', level: o.level} : undefined,
     indent: o.left != null || o.hanging != null ? {left: o.left, hanging: o.hanging} : undefined, tabStops: o.tabs && o.tabs.map(t => ({type: t.val, position: +t.pos, leader: t.leader})),
     border: o.border && Object.fromEntries(Object.entries(o.border).map(([k, b]) => [k, side(b)]))}); }
 const kind = k => (c, o) => para(c, {...K[k], ...o});

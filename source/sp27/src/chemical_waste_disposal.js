@@ -1,7 +1,7 @@
 const {P, bullet, h2, table, tcaption, title} = require('../lib.js');
 module.exports = [
 title('Chemical Waste Disposal'),
-P('Every wet lab has Waste Instructions that name the place for each tube, solution, and solid. Most liquid chemical waste goes in one of two containers: halogenated or non-halogenated organic waste. Read the label before you pour.'),
+P('Every wet lab has Waste Instructions that name the place for each tube, solution, and solid. Most liquid chemical waste goes in a labeled waste container, such as halogenated or non-halogenated organic waste. Read the label before you pour.'),
 tcaption('**Table 1: Where Waste Goes in This Manual**'),
 table([2500, 4060, 2800], [
   ['Where', 'What goes there', 'Examples'],
@@ -13,7 +13,7 @@ table([2500, 4060, 2800], [
 h2('General Rules', {size: 28, color: '000000', after: 120, before: 280}),
 bullet('Never pour chemicals down the drain or put them in the trash unless the Waste Instructions or your instructor says so.'),
 bullet('If a mixture contains iodine or an organic compound with a halogen, it goes in the halogenated container, even if it also contains other organic compounds.'),
-bullet('The same two containers are used all semester. If a lab tells you to treat a tube before you pour it, do that step first. It prevents dangerous reactions in the container.'),
+bullet('Your instructor will tell you if a lab uses a different container than the one listed. If a lab tells you to treat a tube before you pour it, do that step first. It prevents dangerous reactions in the container.'),
 bullet('Rinse test tubes into the same waste container as their contents before washing them.'),
 bullet('Keep waste containers closed when you are not adding to them, and never overfill them.'),
 bullet('If a glove or paper towel is wet with a hazardous chemical, ask before you throw it away.'),

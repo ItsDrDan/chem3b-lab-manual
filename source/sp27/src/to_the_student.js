@@ -18,7 +18,7 @@ bullet('**Hazards and Safety Instructions:** the specific hazards of the chemica
 bullet('**Waste Instructions:** which waste container receives each tube, solution, or solid (wet labs only).'),
 bullet('**Procedure:** each part with its Materials list and numbered steps (A.1, A.2, …). Some steps end with an **Instructor check**.'),
 bullet('**Pre-Lab Questions:** five questions on safety, waste, the procedure, and the expected results.'),
-bullet('**Report Sheet: Data Collection:** tables and boxes that follow the procedure step by step. A shaded example shows you how to fill in a table. Record your observations here as you work. Steps that end with an Instructor check (for example, showing your models) have an Instructor check box.'),
+bullet('**Report Sheet: Data Collection:** tables and boxes that follow the procedure step by step. A shaded example shows you how to fill in a table. Record your observations here as you work. Steps that end with an Instructor check (for example, showing your models) have an Instructor check box.', {pageBreak: true}),
 bullet('**Apply What You Learned:** a few short questions that use the chemistry in health care, engineering, and everyday life. Answer them before you check out. The lab ends with the Lab Check-Out box: clean up, then have your instructor stamp or sign it before you leave.'),
 h2('Before Every Lab', {size: 28, color: '000000', after: 120, before: 280}),
 bullet('Read the whole experiment, including the safety and waste instructions.'),

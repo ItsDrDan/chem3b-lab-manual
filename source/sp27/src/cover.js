@@ -8,6 +8,6 @@ P('Alexandra Aloia', {size: 28, after: 60, align: 'center', line: null, keepLine
 P('Daniel Kwasniewski, Ph.D.', {size: 28, after: 240, align: 'center', line: null, keepLines: false}),
 P('Department of Chemistry', {after: 40, align: 'center', line: null, keepLines: false}),
 P('Fresno City College', {after: 360, align: 'center', line: null, keepLines: false}),
-P('*Spring 2027 Working Draft*', {after: 40, align: 'center', line: null, keepLines: false}),
+P('*Spring 2027 Edition*', {after: 40, align: 'center', line: null, keepLines: false}),
 P('An open educational resource licensed under CC BY 4.0', {size: 22, after: 0, align: 'center', line: null, keepLines: false})
 ];
