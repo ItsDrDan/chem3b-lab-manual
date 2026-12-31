@@ -42,5 +42,5 @@ for head, a in rows:
     if L != last: out += (['</ul>'] if last else []) + [f'<h2 style="color:#1f4e79;border-bottom:2px solid #1f4e79;margin:18px 0 8px 0;page-break-after:avoid;">{L}</h2>', '<ul style="list-style:none;padding-left:0;margin:0;columns:2 260px;">']; last = L
     out.append(f'<li style="padding-left:18px;text-indent:-18px;break-inside:avoid;">{html.escape(head)}, {a}</li>')
 # LibreTexts hides .showprint on screen and needs it to print an Index page, so the style shows it on screen too
-(R/'index.html').write_text('<style type="text/css">/*<![CDATA[*/ @media screen { .showprint.print-index { display: block !important; } } /*]]>*/</style>\n<div class="showprint print-index">\n<p>Key words and the sections that explain or use them. Definitions are in the <a href="/@go/page/599110">Glossary</a>.</p>\n' + '\n'.join(out) + '\n</ul>\n</div>\n')
+(R/'index.html').write_text('<style type="text/css">/*<![CDATA[*/ @media screen { .showprint.print-index { display: block !important; visibility: visible !important; } } /*]]>*/</style>\n<div class="showprint print-index">\n<p>Key words and the sections that explain or use them. Definitions are in the <a href="/@go/page/599110">Glossary</a>.</p>\n' + '\n'.join(out) + '\n</ul>\n</div>\n')
 print(len(rows), 'words;', 'not in this edition:', none)
