@@ -49,7 +49,10 @@ tot = [0]*4; secs = {}
 for s, blocks in Doc(sys.argv[1]).sections(): secs[s['header_default'] or len(secs)] = blocks
 parts = json.load(open(S/'parts.json')); ch = {c['src']: [p['file'] for p in c['pages']] for c in B['chapters']}
 for p in parts: same(p['file'], secs[p['header']], [x['file'] for x in B['back']] if p['file'] == 'appendices' else ['front_' + p['file'] + '.html'] if p.get('front') else ch[p['file']])
-same('about', secs[2], ['front_about.html'])
+# The About page is edited for the web on purpose (web.js, ABOUT): every other sentence must still match.
+def sentences(t): return [flat(x) for x in re.split(r'(?<=\.)\s+(?=[A-Z“])', t) if x.strip()]
+wa = [x for x in sentences('\n'.join(word([b], [[], 0, 0]) for b in secs[2])) if x not in flat(web(['front_about.html'], [[], 0, 0]))]
+if len(wa) != 3: say('about: sentences not on the page (3 expected: draft line, what changed, QR code)', wa)
 for c in B['additional']:   # compared with the Word files from: node source/sp27/build.js additional
     same(c['src'], Doc(S/'out'/('additional_' + c['src'] + '.docx')).sections()[-1][1], ch.get(c['src']) or [p['file'] for p in c['pages']])
 print('%d characters, %d figures, %d tables, %d equations compared' % tuple(tot))

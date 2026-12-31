@@ -109,9 +109,10 @@ const book = {title: 'CHEM 3B Laboratory Manual', front: [], chapters: [], back:
 const partFig = h => h.replace(/<figure style="text-align:center;margin:1em 0;([^"]*)">(<strong>[A-Z]\.\s*<\/strong>)<img ([^>]*?)style="/g, '<figure style="text-align:left;margin:1em 0 1em 36px;$1">$2<img $3style="display:inline-block;vertical-align:middle;');
 const lastSpace = h => { const L = h.split('\n'), px = [...h.matchAll(/padding-bottom:(\d+)px/g)].map(m => +m[1]).pop(), k = L.length - 1; if (px && /^<p/.test(L[k]) && !/padding-bottom/.test(L[k])) L[k] = space(L[k], px); return L.join('\n'); };
 // The LibreTexts PDF holds every picture to 3 in tall (216 pt). Figures that would print under 92% of their size in the manual get a print rule with that size.
-const tallPrint = h => { const rules = []; h = h.replace(/<img src="([^"]*\/source\/([^"]+\.png))"([^>]*?) width="(\d+)"/g, (m, u, f, rest, w) => { const b = fs.readFileSync(path.join(SRC, f)), W = b.readUInt32BE(16), H = b.readUInt32BE(20), wpt = Math.min(w * 0.75, 478.8, 590 * W / H);
-  if (wpt * H / W * 0.92 <= 216) return m; const c = 'dd-tall' + (rules.length + 1), inch = (wpt / 72).toFixed(2); rules.push(`img.${c} { width: ${inch}in !important; height: auto !important; max-width: ${inch}in !important; max-height: 8.2in !important; }`); return `<img src="${u}"${rest} width="${w}" class="${c}"`; });
-  return rules.length ? `<style type="text/css">/*<![CDATA[*/ @media print { ${rules.join(' ')} } /*]]>*/</style>\n` + h : h; };
+const tallPrint = h => { const rules = []; h = h.replace(/<img src="([^"]*\/source\/([^"]+\.png))"([^>]*?) width="(\d+)"/g, (m, u, f, rest, w) => { const b = fs.readFileSync(path.join(SRC, f)), W = b.readUInt32BE(16), H = b.readUInt32BE(20), wpt = Math.min(w * 0.75, 478.8, 475 * W / H);
+  if (wpt * H / W * 0.92 <= 216) return m; const c = 'dd-tall' + (rules.length + 1), inch = (wpt / 72).toFixed(2); rules.push(`img.${c} { width: ${inch}in !important; height: auto !important; max-width: ${inch}in !important; max-height: 6.7in !important; }`); return `<img src="${u}"${rest} width="${w}" class="${c}"`; });
+  return rules.length ? '<style type="text/css">/*<![CDATA[*/ .dd-first { color: inherit; } /*]]>*/</style>\n' +   // the PDF maker drops the first style block on a page
+    `<style type="text/css">/*<![CDATA[*/ @media print { ${rules.join(' ')} } /*]]>*/</style>\n` + h : h; };
 const save = (file, list, shift) => { inAppendix = /^appendix/.test(file); const BOX = '<span style="display:inline-block;width:0.8em;height:0.8em;border:1px solid #333;line-height:0.8em;">&nbsp;</span>';   // the PDF font has no checkbox character
   const h = partFig(/_(prelab|questions)/.test(file) ? lastSpace(html(list, shift)) : html(list, shift)).replace(/☐/g, BOX).replace(/☒/g, BOX.replace('&nbsp;', 'x')).replace(/\\text\{ *\}/g, '').replace(/ +\}(?=\\times|-)/g, '}').replace(/(\\times|-)\\text\{ +/g, '$1\\text{').split('<p style="text-align:center;">\\(').join('<p style="text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 0;">\\(').replace(/⟶/g, '→').replace(/⇌/g, '\\(\\rightleftharpoons\\)').replace('<h2>Answer Sheet</h2>', '<h2 style="page-break-before:always;">Answer Sheet</h2>') + (/_procedure/.test(file) ? FOOT : '\n'); fs.writeFileSync(path.join(OUT, file), NEW ? tallPrint(h) : h); sizes.push(h.length); return file; };
 function chapter(src, title, n, all, parts) { const name = path.basename(src), ch = {n, title, src: name, pages: []}; let cur = null; all = all.filter(p => hl(p) !== 1);
@@ -130,9 +131,10 @@ book.front.push({title: 'About This Manual', file: save('front_copyright.html', 
 let ap = null; const apx = []; for (const p of collect('appendix')) { if (hl(p) === 1) { ap = {t: strip(inline(p.o.children, true)), l: []}; apx.push(ap); } else if (ap) ap.l.push(p); else if (p.o.children && inline(p.o.children)) unknown.add('text before appendix A'); }
 apx.forEach(a => book.back.push({title: a.t.replace(': ', '- '), file: save('appendix_' + a.t[9] + '.html', a.l, 0)}));
 } else {
+const WEB = require('./web.js');
 const PART27 = [['intro', 'Introduction', /^Goals$/], ['procedure', 'Safety and Procedure', /^(Hazards|Procedure)/], ['prelab', 'Pre-Lab Questions', /^Pre-Lab/], ['report', 'Report Sheet', /^(Report|Answer) Sheet/], ['questions', 'Apply What You Learned', /^Apply What/]];
-const STATIONS = [['intro', 'Goals and Directions', /^Goals$/], ['chains', 'Stations 1–5- Open Chains', /^Stations 1/], ['rings', 'Stations 6–10- Rings', /^Stations 6/]];
-const S27 = path.join(SRC, 'sp27'), part = f => require(path.join(S27, 'src', f + '.js')).flat(Infinity), dash = t => t.replace(': ', '- ');
+const STATIONS = [['intro', 'Goals and Directions', /^Goals$/], ['chains', 'Open Chains (Stations 1–5)', /^Stations 1/], ['rings', 'Rings (Stations 6–10)', /^Stations 6/]];
+const S27 = path.join(SRC, 'sp27'), part = f => require(path.join(S27, 'src', f + '.js')).flat(Infinity), dash = WEB.title;
 newFigs = true;
 for (const {file, header, front} of require(path.join(S27, 'parts.json'))) {
   if (front) { book.front.push({title: header, file: save(`front_${file}.html`, part(file).filter(p => hl(p) !== 1), 0)}); continue; }
@@ -143,6 +145,7 @@ book.front.push({title: 'About This Manual', file: save('front_about.html', part
 newFigs = false;   // the additional labs use the November 2026 helpers and figures; only complete labs go online
 book.additional = require(path.join(S27, 'additional.json')).filter(a => a.status === 'complete').map(a => { const c = chapter('sp27/additional/' + a.file, dash(a.title), null, collect('sp27/additional/' + a.file), PARTS); return c; });
 }
+if (NEW) { const m = require('./web.js').finish(HOME, book); console.log('references with no target:', m); }
 fs.writeFileSync(path.join(HOME, 'book.json'), JSON.stringify(book, null, 1) + '\n');
 const miss = [...figs].filter(f => (WHERE[f] || []).length !== 1);
 console.log(sizes.length, 'pages;', book.chapters.concat(book.additional || []).map(c => c.pages.length).join(','), '; figures', figs.size, '; missing files', miss, '; not handled', [...unknown]);

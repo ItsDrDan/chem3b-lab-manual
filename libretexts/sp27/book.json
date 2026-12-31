@@ -29,7 +29,7 @@
  "chapters": [
   {
    "n": null,
-   "title": "Workshop- Organic Molecules",
+   "title": "Organic Molecules (Workshop)",
    "src": "workshop_organic_molecules",
    "pages": [
     {
@@ -380,7 +380,7 @@
   },
   {
    "n": null,
-   "title": "Workshop- Types of Carbohydrates",
+   "title": "Types of Carbohydrates (Workshop)",
    "src": "workshop_types_of_carbohydrates",
    "pages": [
     {
@@ -407,7 +407,7 @@
   },
   {
    "n": null,
-   "title": "Workshop- Chirality Stations",
+   "title": "Chirality Stations (Workshop)",
    "src": "workshop_chirality_stations",
    "pages": [
     {
@@ -430,7 +430,7 @@
   },
   {
    "n": null,
-   "title": "Workshop- Carbohydrate Stations",
+   "title": "Carbohydrate Stations (Workshop)",
    "src": "workshop_carbohydrate_stations",
    "pages": [
     {
@@ -438,11 +438,11 @@
      "file": "workshop_carbohydrate_stations_intro.html"
     },
     {
-     "title": "Stations 1–5- Open Chains",
+     "title": "Open Chains (Stations 1–5)",
      "file": "workshop_carbohydrate_stations_chains.html"
     },
     {
-     "title": "Stations 6–10- Rings",
+     "title": "Rings (Stations 6–10)",
      "file": "workshop_carbohydrate_stations_rings.html"
     }
    ]
@@ -450,34 +450,34 @@
  ],
  "back": [
   {
-   "title": "Appendix A- Common Laboratory Equipment",
+   "title": "Appendix A. Common Laboratory Equipment",
    "file": "appendix_A.html"
   },
   {
-   "title": "Appendix B- Organic Functional Groups",
+   "title": "Appendix B. Organic Functional Groups",
    "file": "appendix_B.html"
   },
   {
-   "title": "Appendix C- IUPAC Naming Guide",
+   "title": "Appendix C. IUPAC Naming Guide",
    "file": "appendix_C.html"
   },
   {
-   "title": "Appendix D- Molecular Shapes and Electronegativity",
+   "title": "Appendix D. Molecular Shapes and Electronegativity",
    "file": "appendix_D.html"
   },
   {
-   "title": "Appendix E- Biomolecules Reference Sheet",
+   "title": "Appendix E. Biomolecules Reference Sheet",
    "file": "appendix_E.html"
   },
   {
-   "title": "Appendix F- Periodic Table and Reference Data",
+   "title": "Appendix F. Periodic Table and Reference Data",
    "file": "appendix_F.html"
   }
  ],
  "additional": [
   {
    "n": null,
-   "title": "Additional Lab- Functional Groups",
+   "title": "Functional Groups (Extra Lab)",
    "src": "functional_groups",
    "pages": [
     {
@@ -504,7 +504,7 @@
   },
   {
    "n": null,
-   "title": "Additional Lab- Structures of Alkanes",
+   "title": "Structures of Alkanes (Extra Lab)",
    "src": "structures_of_alkanes",
    "pages": [
     {
@@ -531,7 +531,7 @@
   },
   {
    "n": null,
-   "title": "Additional Lab- Amino Acids",
+   "title": "Amino Acids (Extra Lab)",
    "src": "amino_acids_tlc",
    "pages": [
     {
@@ -558,7 +558,7 @@
   },
   {
    "n": null,
-   "title": "Additional Lab- Enzymes",
+   "title": "Enzymes (Extra Lab)",
    "src": "enzymes",
    "pages": [
     {
