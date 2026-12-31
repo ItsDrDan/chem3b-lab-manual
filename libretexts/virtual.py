@@ -105,7 +105,7 @@ subj = "CHEM%203B%20Instructor%20Edition%20request"; body = "Name%3A%0ASchool%3A
 INS = (FIRST + '<p>An <strong>Instructor Edition</strong> of this manual is available free to instructors and lab staff. It includes instructor notes for the labs and answer keys. It is a working draft, and we welcome corrections and&nbsp;suggestions.</p>\n'
  + box("Request a Copy", '<p>Email us from your school address with:</p>\n' + ul(["your name, school and position","the course you teach","a link to your school’s directory or department page that lists&nbsp;you"])
    + f'\n<p style="overflow-wrap:anywhere;"><strong>Email:</strong> <a href="mailto:{MAIL}?subject={subj}&amp;body={body}">{MAIL}</a></p>\n<p>We confirm that each request comes from an instructor or staff member before we send the&nbsp;file.</p>')
- + box("Please Keep It Private","<p>Please do not post the Instructor Edition online or share it with students, because it contains&nbsp;answers.</p>","#fff8e1","#e0a100","#5f4600")
+ + box("Please Keep It Private","<p>Please do not post the Instructor Edition online or share it with students, because it contains&nbsp;answers. It is not covered by this manual’s CC BY license, so it may not be&nbsp;reposted.</p>","#fff8e1","#e0a100","#5f4600")
  + '<h2>Teaching from This Manual?</h2>\n<p>Tell us which labs you use and what you changed. Your notes help us improve the next&nbsp;edition.</p>\n')
 P = [dict(key="front_instructors", parent=599106, after=599219, title="For Instructors", name="12:_For_Instructors", file="front_instructors.html", summary="How instructors and lab staff can request the free Instructor Edition, with instructor notes and answer keys.", authors=2)]
 (V/"pages"/"front_instructors.html").write_text(INS); C = []; prev = ID["enzymes"]

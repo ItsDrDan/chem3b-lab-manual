@@ -76,7 +76,13 @@ const ABOUT = [
   [/<p><img [^>]*qr_manual\.png[^>]*>/, '<p>'], [/ Scan the code to open the manual’s(&nbsp;| )website\./, ''],
   [/<p><strong>License\./, '<p><strong>Extra labs.</strong> The chapters marked “Extra Lab” are complete experiments that are not on the regular class schedule. They follow the same format, so an instructor can add one or trade it for another&nbsp;lab.</p>\n<p><strong>Print version.</strong> A black-and-white version for printing is available as a separate download: <a href="/@api/deki/files/516591/CHEM_3B_Lab_Manual_Print_Version.docx">CHEM 3B Lab Manual, print version (Word, 8&nbsp;MB)</a>. It does not include the extra&nbsp;labs.</p>\n<p><strong>License.'],
   [/CHEM 3B open textbook on LibreTexts/, '<a href="/@go/page/488223">CHEM 3B open textbook on LibreTexts</a>']];
-function about(h) { for (const [a, b] of ABOUT) { if (!a.test(h)) throw new Error('About page changed: ' + a); h = h.replace(a, b); } return h; }
+// The online book has its own title; the Instructor Edition has no CC BY license (2026-12-30).
+const RENAME = [
+  ['<p><strong>CHEM 3B Laboratory Manual: Introductory Organic and Biological&nbsp;Chemistry</strong></p>', '<p><strong>Introductory Organic and Biological Chemistry Laboratory Manual: Hands-On and Virtual Experiments for CHEM&nbsp;3B</strong></p>'],
+  ['<em>CHEM 3B Laboratory Manual: Introductory Organic and Biological Chemistry</em>', '<em>Introductory Organic and Biological Chemistry Laboratory Manual</em>'],
+  ['https://creativecommons.org/licenses/by/4.0/</a></p>', 'https://creativecommons.org/licenses/by/4.0/</a> The Instructor Edition is a separate document and is not covered by this&nbsp;license.</p>'],
+];
+function about(h) { for (const [a, b] of ABOUT.concat(RENAME)) { if (!(a.test ? a.test(h) : h.includes(a))) throw new Error('About page changed: ' + a); h = h.replace(a, b); } return h; }
 const title = t => t.replace(/^Workshop: (.*)/, '$1 (Workshop)').replace(/^Additional Lab: (.*)/, '$1 (Extra Lab)').replace(/^(Appendix [A-F]): /, '$1. ');
 
 function finish(home, book) { const dir = path.join(home, 'pages'), ids = JSON.parse(fs.readFileSync(path.join(home, 'page_ids.json'))), chap = {}, has = {}, H = {};
