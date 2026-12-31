@@ -8,4 +8,4 @@ for c in B["chapters"]+B["additional"]:
     C.append([ID[c["src"]],f'{n}: {c["title"]}',f'{n:02d}:_{sl(c["title"])}'])
     for i,p in enumerate(c["pages"]): P.append([ID[p["file"]],f'{n}.{i+1}: {p["title"]}',f'{n}.{i+1:02d}:_{sl(p["title"])}',(R/"pages"/p["file"]).read_text()])
 for p in B["front"]+B["back"]: P.append([ID[p["file"]],p["title"],sl(p["title"]),(R/"pages"/p["file"]).read_text()])
-P.append([599109,"Index",None,(R/"index.html").read_text()]); json.dump({"C":C,"P":P},open(sys.argv[1],"w"))
+P.append([599109,"Index",None,(R/"index.html").read_text()]); json.dump({"C":C,"P":P,"T":json.load(open(R/"index_tags.json"))},open(sys.argv[1],"w"))

@@ -27,6 +27,7 @@ for f, _ in pages:
     T[f] = (norm(re.sub(r'</(p|li|td|th|h\d|figcaption|caption)>', ' ; ', h)), ' ; '.join(norm(x) for x in re.findall(r'<strong>(.*?)</strong>|', h) + re.findall(r'<h\d[^>]*>(.*?)</h\d>', h) if x))
 def find(vs, t): return any(re.search(r'(?<![\w-])' + re.escape(v) + r'(?![\w-])', t, 0 if v in CASE or v in ('DNA', 'KMnO4') else re.I) for v in vs)
 rows, none = [], []
+tags = {}   # LibreTexts builds the printed Index from page tags: page id -> key words
 DROP = {'triacylglycerol', 'waft', 'condensed structural formula'}   # same entry under another word
 PLUS = {'periodic table': 'appendix_F.html', 'IUPAC naming': 'appendix_C.html', 'amino acid': 'appendix_E.html'}
 for head, vs in terms.items():
@@ -34,6 +35,7 @@ for head, vs in terms.items():
     strong = [(f, l) for f, l in pages if f in T and (find(vs, T[f][1]) or PLUS.get(head) == f)]; weak = [(f, l) for f, l in pages if f in T and 'uncertainty' not in f and find(vs, T[f][0])]
     at = (strong or weak[:2])[:4]
     if not at: none.append(head); continue
+    for f, l in at: tags.setdefault(ID[f], []).append(head)
     rows.append((head, ', '.join(f'<a href="/@go/page/{ID[f]}">{l}</a>' for f, l in at)))
 key = lambda r: re.sub(r'[^a-z0-9]', '', r[0].lower().replace('ü', 'u')) or r[0]
 rows.sort(key=key); out, last = [], ''
@@ -43,4 +45,5 @@ for head, a in rows:
     out.append(f'<li style="padding-left:18px;text-indent:-18px;break-inside:avoid;">{html.escape(head)}, {a}</li>')
 # LibreTexts hides .showprint on screen and needs it to print an Index page, so the style shows it on screen too
 (R/'index.html').write_text('<style type="text/css">/*<![CDATA[*/ @media screen { .showprint.print-index { display: block !important; visibility: visible !important; } } /*]]>*/</style>\n<div class="showprint print-index">\n<p>Key words and the sections that explain or use them. Definitions are in the <a href="/@go/page/599110">Glossary</a>.</p>\n' + '\n'.join(out) + '\n</ul>\n</div>\n')
+json.dump(tags, open(R/'index_tags.json', 'w'), ensure_ascii=False, indent=0)
 print(len(rows), 'words;', 'not in this edition:', none)
